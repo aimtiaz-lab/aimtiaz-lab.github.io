@@ -7,7 +7,7 @@
 <meta name="description" content="Ahmed Imtiaz, mechanical engineer completing an MSc in Fluid Mechanics and Energy at SDU. Power-to-X, energy systems, hydraulics and heat transfer, with interactive project simulations.">
 <meta property="og:title" content="Ahmed Imtiaz · Mechanical Engineer">
 <meta property="og:description" content="Mechanical engineer working toward clean, affordable energy for everyone, with nothing wasted. Power-to-X, sector coupling and energy-system design.">
-<meta property="og:image" content="https://aimtiaz-lab.github.io/assets/img/cover-greenlab.png">
+<meta property="og:image" content="https://aimtiaz-lab.github.io/assets/img/cover2-greenlab.jpg">
 <meta name="theme-color" content="#333F50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -130,10 +130,11 @@
 .feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);text-decoration:none;background:var(--slate);color:var(--on);border-radius:22px;overflow:hidden;margin-bottom:28px;transition:transform .2s,box-shadow .2s}
 .feat:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(31,39,51,.2)}
 @media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
-.feat .art{background:var(--slate2);display:flex;align-items:center;padding:20px}
+.feat .art{background:var(--slate2);display:flex;align-items:center;padding:20px}.feat .art.img2{padding:0}.feat .art.img2 img{width:100%;height:100%;object-fit:cover;display:block;min-height:280px}
 .feat .tx{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
 .feat h3{color:#fff;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
 .feat p{color:var(--onmute)}
+.conf-chip{align-self:flex-start;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid #6E819A;color:#D6DDE7}
 .feat .tag{font-size:13px;font-weight:600;color:#9FB4CE;letter-spacing:.06em;text-transform:uppercase}
 .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 @media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr)}}
@@ -357,27 +358,17 @@
 <div class="sh"><div><p class="kicker">Projects</p><h2>Selected work, each with a simulation you can run</h2></div><p>From an industry project on reversible electrolysis to hydraulics, heat transfer and machine learning.</p></div>
 
 <a class="feat" href="projects/reversible-electrolyser.html">
-<div class="art"><svg role="img" aria-label="ShipTown's reversible alkaline electrolyser next to Kassø's PEM electrolysers: hydrogen when power is cheap, electricity when it is needed" viewBox="0 0 640 380" fill="none" stroke="#F3F5F8" stroke-width="1.6" font-family="Inter, Arial, sans-serif" font-size="15">
-<rect x="20" y="70" width="140" height="56" rx="10"/><text x="90" y="104" text-anchor="middle" fill="#F3F5F8" stroke="none">Solar park</text>
-<rect x="20" y="250" width="140" height="56" rx="10"/><text x="90" y="284" text-anchor="middle" fill="#F3F5F8" stroke="none">Power grid</text>
-<rect x="240" y="40" width="160" height="80" rx="12" stroke="#B7C1CF"/><text x="320" y="76" text-anchor="middle" fill="#F3F5F8" stroke="none">PEM electrolysers</text><text x="320" y="98" text-anchor="middle" fill="#B7C1CF" stroke="none" font-size="13">existing</text>
-<rect x="240" y="220" width="160" height="110" rx="12" stroke-width="2.4"/><text x="320" y="262" text-anchor="middle" fill="#F3F5F8" stroke="none">Reversible alkaline</text><text x="320" y="284" text-anchor="middle" fill="#B7C1CF" stroke="none" font-size="13">electrolyser ⇄ fuel cell</text><text x="320" y="306" text-anchor="middle" fill="#B7C1CF" stroke="none" font-size="13">ShipTown</text>
-<rect x="480" y="70" width="140" height="56" rx="10"/><text x="550" y="104" text-anchor="middle" fill="#F3F5F8" stroke="none">H₂ store</text>
-<rect x="480" y="250" width="140" height="56" rx="10"/><text x="550" y="284" text-anchor="middle" fill="#F3F5F8" stroke="none">Methanol</text>
-<path d="M160 98H240M160 278H240M400 80C440 80 440 98 480 98M400 250C440 250 440 110 480 110M550 126V250"/>
-<path d="M480 120C430 160 420 300 400 300" stroke="#B7C1CF" stroke-dasharray="6 6"/><path d="M240 300H160" stroke="#B7C1CF" stroke-dasharray="6 6"/>
-<text x="200" y="324" text-anchor="middle" fill="#B7C1CF" stroke="none" font-size="12">power back</text>
-</svg></div>
-<div class="tx"><p class="tag">Industry project · ShipTown A/S · Sep 2026 – Jan 2027</p><h3>Techno-Economic Assessment of Reversible Electrolysis Integration in the Kassø Green Methanol Facility</h3><p>What does a reversible alkaline electrolyser, able to switch to fuel-cell mode, add next to the PEM electrolysers already running at Kassø?</p><span class="btn" style="align-self:flex-start;margin-top:8px">Open the project →</span></div>
+<div class="art img2"><img src="assets/img/cover2-shiptown.jpg" alt="Illustration of a reversible electrolyser exchanging power and hydrogen with the grid, a solar park and a hydrogen store"></div>
+<div class="tx"><p class="tag">Industry project · ShipTown A/S · Sep 2026 – Jan 2027</p><span class="conf-chip">Details confidential</span><h3>Techno-Economic Assessment of Reversible Electrolysis Integration in the Kassø Green Methanol Facility</h3><p>What does a reversible alkaline electrolyser, able to switch to fuel-cell mode, add next to the PEM electrolysers already running at Kassø?</p><span class="btn" style="align-self:flex-start;margin-top:8px">Open the project →</span></div>
 </a>
 
 <div class="grid2">
-<a class="tile" href="projects/kasso-power-to-methanol.html"><div class="img"><img src="assets/img/cover-kasso.png" alt="Average day of solar output and electricity price"></div><div class="tx"><span class="tag">Power-to-X · SDU</span><h3>Running a solar Power-to-Methanol plant</h3><p>Hour-by-hour optimisation of the Kassø plant: when to run the electrolyser, and whether it pays.</p><span class="go">Run the day-by-day replay →</span></div></a>
-<a class="tile" href="projects/greenlab-energy-park.html"><div class="img"><img src="assets/img/cover-greenlab.png" alt="Wind power duration curve with a grid cable limit"></div><div class="tx"><span class="tag">Sector coupling · SDU</span><h3>Designing a sector-coupled energy park</h3><p>Cost-optimal wind, hydrogen, heat and storage for GreenLab Skive, where one grid cable sets the limit.</p><span class="go">Size the park yourself →</span></div></a>
-<a class="tile" href="projects/heat-pump-digital-twin.html"><div class="img"><img src="assets/img/cover-heatpump.png" alt="LSTM forecast of heat pump COP against actual values" style="object-fit:contain"></div><div class="tx"><span class="tag">Machine learning · SDU</span><h3>LSTM digital twinning of district heating heat pumps</h3><p>A digital twin that turns tomorrow's weather into an hourly electricity bid for the Nord Pool day-ahead market.</p><span class="go">Explore the pipeline →</span></div></a>
-<a class="tile" href="projects/excavator-hydraulics.html"><div class="img" style="background:#fff"><img src="assets/img/excavator-dig.jpg" alt="Simscape simulation of an excavator dig cycle"></div><div class="tx"><span class="tag">Hydraulics · SDU</span><h3>Efficient, safe hydraulics for an excavator</h3><p>Smarter pump control, a load-holding safety valve and a structural check of the boom.</p><span class="go">Watch the simulations →</span></div></a>
-<a class="tile" href="projects/heat-exchanger-bond-graph.html"><div class="img"><img src="assets/img/cover-hx.png" alt="Fresh water and sea water temperatures along a heat exchanger"></div><div class="tx"><span class="tag">Heat transfer · SDU</span><h3>Bond-graph model of a heat exchanger</h3><p>A segmented thermal model in 20-sim, validated against textbook heat-exchanger theory.</p><span class="go">Change the flow live →</span></div></a>
-<a class="tile" href="cv/Ahmed_Imtiaz_CV.pdf" style="background:var(--slate);border-color:var(--slate)"><div class="tx" style="height:100%;justify-content:flex-end;padding:32px"><span class="tag" style="color:#9FB4CE">Also on my CV</span><h3 style="color:#fff">Wind turbine rotor optimisation, and more</h3><p style="color:var(--onmute)">Aerodynamic design of a rotor for maximum annual energy production at an IEC 61400-1 Class III site, in Python.</p><span class="go" style="color:#fff">Download the CV →</span></div></a>
+<a class="tile" href="projects/kasso-power-to-methanol.html"><div class="img"><img src="assets/img/cover2-kasso.jpg" alt="Illustration of a solar park beside an e-methanol plant and a container ship"></div><div class="tx"><span class="tag">Power-to-X · SDU</span><h3>Running a solar Power-to-Methanol plant</h3><p>Hour-by-hour optimisation of the Kassø plant: when to run the electrolyser, and whether it pays.</p><span class="go">Run the full-year replay →</span></div></a>
+<a class="tile" href="projects/greenlab-energy-park.html"><div class="img"><img src="assets/img/cover2-greenlab.jpg" alt="Illustration of wind turbines, an industrial park, a hydrogen tank and district heating pipes"></div><div class="tx"><span class="tag">Sector coupling · SDU</span><h3>Designing a sector-coupled energy park</h3><p>Cost-optimal wind, hydrogen, heat and storage for GreenLab Skive, where one grid cable sets the limit.</p><span class="go">Design the park yourself →</span></div></a>
+<a class="tile" href="projects/heat-pump-digital-twin.html"><div class="img"><img src="assets/img/cover2-heatpump.jpg" alt="Illustration of a neural network above a town heated by a district heating heat pump"></div><div class="tx"><span class="tag">Machine learning · SDU</span><h3>LSTM digital twinning of district heating heat pumps</h3><p>A digital twin that turns tomorrow's weather into an hourly electricity bid for the Nord Pool day-ahead market.</p><span class="go">See tomorrow's purchase plan →</span></div></a>
+<a class="tile" href="projects/excavator-hydraulics.html"><div class="img"><img src="assets/img/cover2-excavator.jpg" alt="Illustration of an excavator digging, with hydraulic cylinders and a pressure gauge"></div><div class="tx"><span class="tag">Hydraulics · SDU</span><h3>Efficient, safe hydraulics for an excavator</h3><p>Smarter pump control, a load-holding safety valve and a structural check of the boom.</p><span class="go">Watch the simulations →</span></div></a>
+<a class="tile" href="projects/heat-exchanger-bond-graph.html"><div class="img"><img src="assets/img/cover2-hx.jpg" alt="Cutaway illustration of a counter-flow heat exchanger with warm and cold streams"></div><div class="tx"><span class="tag">Heat transfer · SDU</span><h3>Bond-graph model of a heat exchanger</h3><p>A segmented thermal model in 20-sim, validated against textbook heat-exchanger theory.</p><span class="go">Change the flow live →</span></div></a>
+<a class="tile" href="cv/Ahmed_Imtiaz_CV.pdf" style="background:var(--slate);border-color:var(--slate)"><div class="img"><img src="assets/img/cover2-wind.jpg" alt="Illustration of a wind turbine rotor with airflow lines and a blade section"></div><div class="tx"><span class="tag" style="color:#9FB4CE">Also on my CV</span><h3 style="color:#fff">Wind turbine rotor optimisation, and more</h3><p style="color:var(--onmute)">Aerodynamic design of a rotor for maximum annual energy production at an IEC 61400-1 Class III site, in Python.</p><span class="go" style="color:#fff">Download the CV →</span></div></a>
 </div>
 </div></section>
 

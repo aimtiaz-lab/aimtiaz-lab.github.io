@@ -24,29 +24,31 @@
 </div></section>
 <main class="wrap" style="padding-top:40px">
 
-<section class="sim" aria-label="Screening model of wind size against grid cable size at GreenLab Skive">
+<section class="sim" aria-label="Year-long dispatch model of the GreenLab Skive energy park">
 <div class="stage">
 <p class="simtitle" id="gt">Loading 2025 wind and price data…</p>
-<svg id="dc" class="chart" style="height:270px" role="img" aria-label="Hours of 2025 sorted from windiest to calmest, with the grid cable limit"></svg>
-<div class="legend"><span><i style="border-top:10px solid #6B7A93;width:14px"></i>Exported through the cable</span><span><i style="border-top:10px solid #F3F5F8;width:14px"></i>Above the cable: use on site or lose it</span></div>
-<svg id="pc" class="chart" style="height:190px" role="img" aria-label="Net annual result against installed wind capacity"></svg>
+<svg id="dc" class="chart" style="height:260px" role="img" aria-label="Every hour of 2025 sorted from windiest to calmest, coloured by where the wind power went"></svg>
+<div class="legend"><span><i style="border-top:10px solid #6B7A93;width:14px"></i>Exported</span><span><i style="border-top:10px solid #F3F5F8;width:14px"></i>Electrolyser</span><span><i style="border-top:10px solid #C9A86A;width:14px"></i>E-boiler, district heat</span><span><i style="border-top:10px solid #E89B97;width:14px"></i>Curtailed</span></div>
+<svg id="pc" class="chart" style="height:180px" role="img" aria-label="Net annual result against electrolyser size"></svg>
+<div class="split" id="gsplit"></div>
 </div>
 <div class="ctl">
-<label for="cap">Wind capacity <output id="capo"></output></label>
-<input id="cap" type="range" min="0" max="150" step="5" value="85">
-<label for="cab">Grid cable <output id="cabo"></output></label>
-<input id="cab" type="range" min="10" max="60" step="5" value="30">
-<label for="val">Value of surplus used on site <output id="valo"></output></label>
-<input id="val" type="range" min="0" max="30" step="1" value="15">
+<label for="cap">Wind farm <output id="capo"></output></label><input id="cap" type="range" min="0" max="200" step="5" value="90">
+<label for="cab">Grid cable <output id="cabo"></output></label><input id="cab" type="range" min="10" max="80" step="5" value="30">
+<label for="ely">Electrolyser <output id="elyo"></output></label><input id="ely" type="range" min="0" max="60" step="5" value="20">
+<label for="ebo">E-boiler for district heat <output id="eboo"></output></label><input id="ebo" type="range" min="0" max="30" step="1" value="10">
+<label for="h2v">Hydrogen value <output id="h2vo"></output></label><input id="h2v" type="range" min="2" max="10" step="0.5" value="5">
+<div><p class="simtitle" style="margin-bottom:8px">Buy grid power when cheap</p><div class="seg" id="imp"><button aria-pressed="true" data-v="0">No</button><button aria-pressed="false" data-v="1">Yes</button></div></div>
 <div class="reads">
-<div class="read"><span>Wind above the cable</span><b id="r1"></b></div>
-<div class="read"><span>Export income</span><b id="r2"></b></div>
-<div class="read"><span>Wind cost</span><b id="r3"></b></div>
-<div class="read"><span>Net per year</span><b id="r4"></b></div>
+<div class="read"><span>Net result per year</span><b id="r4"></b></div>
+<div class="read"><span>Hydrogen per year</span><b id="r5"></b></div>
+<div class="read"><span>Electrolyser full-load hours</span><b id="r6"></b></div>
+<div class="read"><span>Wind curtailed</span><b id="r1"></b></div>
 </div>
-<p class="note">A one-node screening version of the idea, on real 2025 data: Renewables.ninja wind for Skive and DK1 day-ahead prices. Wind costs about 21 €/MWh produced. Surplus above the cable is worth what you set: it stands in for the e-boiler, electrolyser and tanks that the full PyPSA model sized hour by hour.</p>
+<p class="note">Every hour of 2025 on real data (Renewables.ninja wind for Skive, DK1 day-ahead prices). Each hour, wind goes to the outlet that pays most: export at the spot price, hydrogen (55 kWh/kg) or district heat (€35/MWh, capped by Skive's hourly district-heating demand from the project data). Annual costs: wind €21/MWh produced, electrolyser €240k/MW, e-boiler €10k/MW, cable €15k/MW. Grid purchases pay the spot price plus €15/MWh. A screening version of the full PyPSA model, so its result differs from the project figures below, which include every asset, storage and the full cost of the park.</p>
 </div>
 </section>
+<style>.split{margin-top:14px;display:grid;gap:8px}.split .sr{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px;color:#B7C1CF}.split .sb{height:12px;border-radius:6px;background:#283241;overflow:hidden;display:flex}.split .sb i{display:block;height:100%}.split b{color:#fff;text-align:right;font-variant-numeric:tabular-nums}@media(max-width:480px){.split .sr{grid-template-columns:90px minmax(0,1fr) 78px;font-size:12px}}</style>
 <section class="kpis"><div class="kpi"><b>€7.35 M/yr</b><span>net earnings of the cost-optimal design: the site earns more than it spends</span></div><div class="kpi"><b>The cable</b><span>is the binding limit: halving it removes most of the profit</span></div><div class="kpi"><b>€1.76 M/yr</b><span>value of storage, led by the hydrogen tank</span></div></section>
 <section class="cols"><div><h2>The problem</h2><p>GreenLab Skive is an industrial park where wind power, an electrolyser, a data centre, a biogas plant and the town's district heating share one energy system. What is the cheapest way to size and operate all of it together?</p></div><div><h2>What I did</h2><ul><li>Modelled the park in PyPSA as a network of electricity, hydrogen, heat, gas and CO₂, and let the optimiser choose every component size</li><li>Fed it real hourly wind, solar and electricity-price data for the site</li><li>Compared a normal price year with the 2022 energy crisis</li><li>Tested a weaker grid connection and measured what each storage option is really worth</li></ul></div><div><h2>The outcome</h2><p>Wind is the cheapest energy on site, and the grid connection decides how much of it is worth building. Power the cable cannot export becomes heat and hydrogen, so the town's heating turns largely electric. Storage pays where it is cheap and next to a large flexible user, which is why a hydrogen tank beats a battery. The best design depends more on the price year than on the weather.</p></div><div><h2>Tools</h2><div class="chips"><span>Python</span><span>PyPSA</span><span>Gurobi</span><span>Sector coupling</span><span>District heating</span><span>Storage valuation</span></div></div></section>
 
@@ -62,25 +64,52 @@
 
 {
 const $=i=>document.getElementById(i);
-let D=null,meanCF=0;
-function calc(cap,cab,val){let ex=0,inc=0,sur=0,gen=0;for(let i=0;i<8760;i++){const P=cap*D.wind_cf[i];gen+=P;const e=Math.min(P,cab);const pr=D.price_eur[i];if(pr>0){ex+=e;inc+=e*pr;}sur+=Math.max(0,P-cab);}
- const cost=21*meanCF*8760*cap; return{gen,ex,inc,sur,cost,net:inc+sur*val-cost};}
+let D=null,meanCF=0,dem=null,imp=false;
+const HV=35, FEE=15, KWH=55;
+function calc(o,keep){
+  const {cap,cab,ely,ebo,h2v}=o, h2el=h2v*1000/KWH;
+  let ex=0,exR=0,h2=0,ht=0,cu=0,gen=0,imE=0,imC=0; const hrs=keep?[]:null;
+  for(let i=0;i<8760;i++){
+    const P=cap*D.wind_cf[i], pr=D.price_eur[i], hd=Math.min(ebo,dem[i]); gen+=P;
+    const outs=[['ex',pr>0?pr:-1,cab],['h2',h2el,ely],['ht',HV*.99,hd]].sort((a,b)=>b[1]-a[1]);
+    let r=P,a={ex:0,h2:0,ht:0};
+    for(const [k,v,c] of outs){if(v<=0)continue;const x=Math.min(r,c);a[k]=x;r-=x;}
+    let ie=0;
+    if(imp&&a.ex===0){const room=cab;
+      if(pr+FEE<h2el){const x=Math.min(ely-a.h2,room);ie+=x;a.h2+=x;}
+      if(pr+FEE<HV*.99){const x=Math.min(hd-a.ht,room-ie);if(x>0){ie+=x;a.ht+=x;}}}
+    ex+=a.ex;exR+=a.ex*pr;h2+=a.h2;ht+=a.ht;cu+=r;imE+=ie;imC+=ie*(pr+FEE);
+    if(keep)hrs.push([P,a.ex,a.h2-Math.min(ie,a.h2),a.ht,r]);
+  }
+  const cost=21*meanCF*8760*cap+240000*ely+10000*ebo+15000*cab;
+  const rev=exR+h2*h2el+ht*HV;
+  return{gen,ex,exR,h2,ht,cu,imE,imC,cost,rev,net:rev-imC-cost,hrs};
+}
+function vals(){return{cap:+$('cap').value,cab:+$('cab').value,ely:+$('ely').value,ebo:+$('ebo').value,h2v:+$('h2v').value};}
 function draw(){
   if(!D)return;
-  const cap=+$('cap').value,cab=+$('cab').value,val=+$('val').value;
-  $('capo').textContent=cap+' MW';$('cabo').textContent=cab+' MW';$('valo').textContent=val+' €/MWh';
-  const sorted=D.wind_cf.map(v=>v*cap).sort((a,b)=>b-a), step=24, xs=[],lo=[],hi=[];
-  for(let i=0;i<8760;i+=step){xs.push(i);lo.push(Math.min(sorted[i],cab));hi.push(sorted[i]);}
-  $('gt').textContent='Every hour of 2025, windiest first';
-  lineChart($('dc'),{x:xs,series:[{y:hi,stroke:'none',area:true,fill:'#F3F5F8'},{y:lo,stroke:'none',area:true,fill:'#6B7A93'}],xmin:0,xmax:8760,ymin:0,ymax:Math.max(cab*1.3,cap*1.05,10),hline:[{y:cab,label:cab+' MW cable'}],xticks:[0,2000,4000,6000,8000],xfmt:v=>fmt(v),xlabel:'hours of the year',ylabel:'MW'});
-  const r=calc(cap,cab,val);
-  $('r1').textContent=r.gen>0?fmt(r.sur/r.gen*100)+' %':'–';$('r2').textContent='€'+fmt(r.inc/1e6,1)+' M';$('r3').textContent='€'+fmt(r.cost/1e6,1)+' M';$('r4').textContent=(r.net<0?'−€':'€')+fmt(Math.abs(r.net)/1e6,1)+' M';
-  const cs=[],ns=[];for(let c=0;c<=150;c+=5){cs.push(c);ns.push(calc(c,cab,val).net/1e6);}
-  const best=cs[ns.indexOf(Math.max(...ns))];
-  lineChart($('pc'),{x:cs,series:[{y:ns,width:2.5}],xmin:0,xmax:150,yticks:3,yfmt:v=>'€'+fmt(v,0)+'M',xticks:[0,25,50,75,100,125,150],xfmt:v=>v+' MW',xlabel:'wind capacity',marks:[{x:cap,label:'your choice'},{x:best,label:best!==cap?'best: '+best+' MW':'',row:1}],left:64});
+  const o=vals();
+  $('capo').textContent=o.cap+' MW';$('cabo').textContent=o.cab+' MW';$('elyo').textContent=o.ely+' MW';$('eboo').textContent=o.ebo+' MW';$('h2vo').textContent='€'+o.h2v.toFixed(1)+'/kg';
+  const r=calc(o,true);
+  const srt=r.hrs.slice().sort((a,b)=>b[0]-a[0]), xs=[],s1=[],s2=[],s3=[],s4=[];
+  for(let i=0;i<8760;i+=24){const h=srt[i];xs.push(i);s1.push(h[1]);s2.push(h[1]+h[2]);s3.push(h[1]+h[2]+h[3]);s4.push(h[0]);}
+  $('gt').textContent='Every hour of 2025, windiest first: where the wind went';
+  lineChart($('dc'),{x:xs,series:[{y:s4,stroke:'none',area:true,fill:'#E89B97'},{y:s3,stroke:'none',area:true,fill:'#C9A86A'},{y:s2,stroke:'none',area:true,fill:'#F3F5F8'},{y:s1,stroke:'none',area:true,fill:'#6B7A93'}],xmin:0,xmax:8760,ymin:0,ymax:Math.max(o.cap*1.05,10),hline:[{y:o.cab,label:o.cab+' MW cable'}],xticks:[0,2000,4000,6000,8000],xfmt:v=>fmt(v),xlabel:'hours of the year',ylabel:'MW'});
+  const M=v=>(v<0?'−€':'€')+fmt(Math.abs(v)/1e6,1)+' M';
+  $('r4').textContent=M(r.net);$('r5').textContent=fmt(r.h2*1000/KWH/1000)+' t';$('r6').textContent=o.ely?fmt(r.h2/o.ely)+' h':'–';$('r1').textContent=r.gen>0?fmt(r.cu/r.gen*100)+' %':'–';
+  const tot=r.gen+r.imE||1, row=(lab,parts,val)=>`<div class="sr"><span>${lab}</span><div class="sb">${parts.map(([v,c])=>`<i style="width:${Math.max(0,v/tot*100)}%;background:${c}"></i>`).join('')}</div><b>${val}</b></div>`;
+  $('gsplit').innerHTML=row('Energy, GWh',[[r.ex,'#6B7A93'],[r.h2,'#F3F5F8'],[r.ht,'#C9A86A'],[r.cu,'#E89B97']],fmt((r.gen+r.imE)/1000)+' GWh')
+   +row('Grid power bought',[[r.imE,'#9FB4CE']],fmt(r.imE/1000,1)+' GWh')
+   +`<div class="sr"><span>Income</span><div style="font-size:12.5px">export ${M(r.exR)} · H₂ ${M(r.h2*o.h2v*1000/KWH)} · heat ${M(r.ht*HV)}</div><b>${M(r.rev)}</b></div>`
+   +`<div class="sr"><span>Costs</span><div style="font-size:12.5px">assets ${M(r.cost)} · grid power ${M(r.imC)}</div><b>${M(-r.cost-r.imC)}</b></div>`;
+  const es=[],ns=[];for(let e=0;e<=60;e+=5){es.push(e);ns.push(calc({...o,ely:e},false).net/1e6);}
+  const best=es[ns.indexOf(Math.max(...ns))];
+  lineChart($('pc'),{x:es,series:[{y:ns,width:2.5}],xmin:0,xmax:60,yticks:3,yfmt:v=>'€'+fmt(v,0)+'M',xticks:[0,10,20,30,40,50,60],xfmt:v=>v+' MW',xlabel:'electrolyser size',marks:[{x:o.ely,label:'your choice'},{x:best,label:best!==o.ely?'best: '+best+' MW':'',row:1}],left:64});
 }
-fetch('../data/greenlab.json').then(r=>r.json()).then(j=>{D=j;meanCF=j.wind_cf.reduce((a,v)=>a+v,0)/8760;draw();onResize($('dc'),draw);}).catch(()=>{$('gt').textContent='The data file could not be loaded.';});
-['cap','cab','val'].forEach(id=>$(id).addEventListener('input',draw));
+fetch('../data/greenlab.json').then(r=>r.json()).then(j=>{D=j;meanCF=j.wind_cf.reduce((a,v)=>a+v,0)/8760;
+  dem=j.dh_mw;draw();onResize($('dc'),draw);}).catch(()=>{$('gt').textContent='The data file could not be loaded.';});
+['cap','cab','ely','ebo','h2v'].forEach(id=>$(id).addEventListener('input',draw));
+$('imp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));imp=b.dataset.v==='1';draw();});
 }
 
 </script>
