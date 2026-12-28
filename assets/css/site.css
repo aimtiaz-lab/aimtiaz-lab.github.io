@@ -51,7 +51,7 @@ img,video,svg{display:block;max-width:100%}
 .tile p{color:var(--mute);font-size:15.5px}
 .tile .go{margin-top:6px;font-size:14px;font-weight:600;color:var(--slate)}
 /* project page */
-.phead{padding:56px 0 48px}
+.phead{padding-top:56px;padding-bottom:48px}
 .phead .row{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
 .phead h1{font-size:clamp(32px,4.6vw,56px);line-height:1.06;letter-spacing:-.03em;max-width:880px;flex:999 1 560px;color:#fff}
 .meta{flex:1 1 240px;max-width:320px;font-size:15px;color:var(--onmute);display:flex;flex-direction:column;gap:6px}
@@ -94,7 +94,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #9FB4
 .next a{text-decoration:none;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:var(--ink)}
 .next span{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:14px;color:var(--mute);letter-spacing:0}
 /* footer */
-.foot{padding:72px 0 40px;display:flex;flex-direction:column;gap:30px}
+.foot{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:30px}
 .foot .mail{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(30px,5.6vw,80px);line-height:1;letter-spacing:-.04em;text-decoration:none;overflow-wrap:anywhere;color:#fff}
 .foot .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--onmute)}
 .foot .row a{color:var(--onmute);text-decoration:none;padding:10px 0}
