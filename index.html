@@ -40,39 +40,70 @@
 .plan li{position:relative;padding:16px 18px 16px 48px;background:var(--paper);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.6;color:var(--body)}
 .plan li:before{content:"→";position:absolute;left:20px;top:15px;color:var(--slate);font-weight:700}
 .plan b{color:var(--ink)}
-.game{position:relative;grid-template-columns:minmax(0,1fr) 320px}
-@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}}
-.gl{display:flex;flex-direction:column;gap:14px;min-width:0}
-.gtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.gtop .seg{flex:1 1 320px;max-width:460px}
-.clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
-.clock span{font:600 30px "Inter Tight",sans-serif;color:#fff}
-.clock small{font-size:13px;color:var(--onmute)}
-.pricebar{background:var(--slate2);border-radius:14px;padding:12px 14px}
-.pbh{display:flex;justify-content:space-between;font-size:13px;color:var(--onmute);margin-bottom:6px}
-.pbh span:last-child{color:#fff;font-weight:600}
-#gprice{width:100%;height:90px;display:block}
+.px{background:var(--slate);color:var(--on);border-radius:22px;padding:clamp(16px,2.4vw,30px);box-shadow:0 24px 60px rgba(31,39,51,.18)}
+.pxtabs{display:flex;gap:6px;background:var(--slate2);border-radius:14px;padding:5px;margin-bottom:22px;overflow-x:auto}
+.pxtabs button{flex:1;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--onmute);font:600 15px Inter,sans-serif;cursor:pointer}
+.pxtabs button span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}
+.pxtabs button[aria-selected=true]{background:#fff;color:var(--slate)}
+.pxtabs button:disabled{opacity:.4;cursor:default}
+.pxq{font:600 15px Inter,sans-serif;color:#fff;margin:20px 0 10px}
+.pxpane>.pxq:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.small{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.small:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.small:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.opts,.opts.small,.opts.small:has(> :nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}.opts.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.opts.small,.opts.small:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}
+.opts button{text-align:left;background:var(--slate2);border:1.5px solid var(--online);border-radius:14px;padding:14px 16px;color:var(--on);cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.opts button b{display:block;font:600 16px "Inter Tight",Inter,sans-serif;color:#fff;margin-bottom:4px}
+.opts button span{display:block;font-size:13.5px;line-height:1.5;color:var(--onmute)}
+.opts button[aria-pressed=true]{background:#fff;border-color:#fff}
+.opts button[aria-pressed=true] b{color:var(--slate)}.opts button[aria-pressed=true] span{color:#4A5870}
+.opts button:disabled{opacity:.35;cursor:not-allowed}
+.sl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:4px 0 6px}
+.pxpane[data-p="2"] .sl3{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media(max-width:700px){.sl3,.pxpane[data-p="2"] .sl3{grid-template-columns:minmax(0,1fr)}}
+.sl3 label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--onmute);background:var(--slate2);border-radius:14px;padding:14px 16px}
+.sl3 output{font:600 22px "Inter Tight",sans-serif;color:#fff}
+.sl3 input{width:100%;accent-color:#fff}
+.note.dk{color:var(--onmute);margin-top:10px;max-width:760px}
+.pxbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--online)}
+#pxsum{font-size:14px;color:var(--onmute);line-height:1.55}#pxsum b{color:#fff}
+#pxrun{min-width:180px;justify-content:center;font-size:16px;min-height:50px}
+.res{display:flex;flex-direction:column;gap:20px}
+.reshead{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.reshead h3{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.035em;margin:2px 0 10px;color:#fff;font-variant-numeric:tabular-nums}
+.reshead h3.neg{color:#F2B8B5}.reshead h3.pos{color:#fff}
+.reshead .kicker{color:#9FB4CE}
+.badge{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 34px "Inter Tight",sans-serif;background:#fff;color:var(--slate)}
+.badge[data-g=D],.badge[data-g=E]{background:#F2B8B5;color:#5B2B2B}
+.wk{background:#fff;border-radius:16px;padding:14px 16px 10px}
+.wkh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:8px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.lg .c1{background:#1F2733}.lg .c2{background:#7F93AE}.lg .c3{background:#333F50;opacity:.3;height:8px}.lg .c4{background:repeating-linear-gradient(90deg,#333F50 0 4px,transparent 4px 7px)}
+#wkc{width:100%;height:200px;display:block}
+.wk .pbx{color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{background:var(--slate2);border-radius:12px;padding:12px 14px}
+.kp span{display:block;font-size:12.5px;color:var(--onmute)}
+.kp b{display:block;font:600 21px "Inter Tight",sans-serif;color:#fff;margin-top:2px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+@media(max-width:900px){.r2{grid-template-columns:minmax(0,1fr)}}
+.r2 .pxq{margin-top:0}
+.wf{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:13.5px}
+@media(max-width:480px){.wr{grid-template-columns:110px minmax(0,1fr) 72px;font-size:12.5px}}
+.wr span{color:var(--onmute)}.wb{height:12px;background:var(--slate2);border-radius:6px;overflow:hidden}
+.wb i{display:block;height:100%;border-radius:6px}.wb i.p{background:#fff}.wb i.n{background:#E89B97}
+.wr b{text-align:right;font-variant-numeric:tabular-nums}.wr b.p{color:#fff}.wr b.n{color:#F2B8B5}
+.wr.tot{border-top:1px solid var(--online);padding-top:8px;margin-top:2px}.wr.tot span{color:#fff;font-weight:600}.wr.tot b{font-size:16px}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tips li{background:var(--slate3);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--on)}
+.tips b{color:#fff}
 .pbx{display:flex;justify-content:space-between;font-size:12px;color:#8D99AB;margin-top:4px}
-.gr{display:flex;flex-direction:column;gap:16px}
-.tog{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--slate2);border-radius:12px;padding:14px;cursor:pointer}
-.tog input{width:20px;height:20px;margin:2px 0 0;accent-color:#fff;flex:none}
-.tog b{display:block;color:#fff;font-size:15px}
-.tog small{display:block;color:var(--onmute);font-size:13px;margin-top:2px}
-.gbtns{display:flex;gap:10px;flex-wrap:wrap}.gbtns .pill{flex:1;justify-content:center}
-.h2bar{height:8px;border-radius:99px;background:var(--slate2);overflow:hidden;margin-top:-6px}
-.h2bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
-.glog{font-size:14px;line-height:1.55;color:var(--on);background:var(--slate3);border-radius:12px;padding:12px 14px;min-height:84px;margin:0}
-.rules summary{cursor:pointer;font-size:14px;color:var(--onmute);font-weight:600}
-.rules p{font-size:13.5px;color:var(--onmute);line-height:1.55;margin:8px 0 0}
-.gend{position:absolute;inset:0;background:rgba(40,50,65,.92);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:3}
-.gend[hidden]{display:none}
-.gendc{background:#fff;color:var(--body);border-radius:18px;padding:clamp(22px,3vw,34px);max-width:520px;width:100%;max-height:100%;overflow:auto}
-.gendc h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:16px}
-.gscore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.gscore div{background:var(--tint);border-radius:12px;padding:14px}
-.gscore span{display:block;font-size:13px;color:var(--mute)}
-.gscore b{font:600 26px "Inter Tight",sans-serif;color:var(--slate)}
-.gendl{margin:12px 0 18px;padding-left:18px;font-size:15px;line-height:1.55;display:grid;gap:6px}
+.rsub{color:var(--onmute);font-size:15px}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap}.gbtns .pill{flex:1 1 200px;justify-content:center}
 .creed{margin-top:clamp(56px,7vw,88px);padding:clamp(32px,5vw,56px);border-radius:24px;background:var(--slate);color:#fff;text-align:center}
 .creed p{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.12;letter-spacing:-.03em;margin:0}
 .creed span{display:block;margin-top:14px;color:var(--onmute);font-size:16px}
@@ -225,37 +256,98 @@
 </div></section>
 
 <section id="game" class="sec white"><div class="wrap">
-<div class="sh"><div><p class="kicker">Interactive game</p><h2>Run a Power-to-X hub for a day. Can you beat my optimiser?</h2></div><p>You operate a wind and solar park with an electrolyser, heat pumps and a grid connection. Buy and sell power on the spot market, deliver your hydrogen contract and earn money by standing by as a grid reserve. Every hour is a decision.</p></div>
-<div class="hub game">
-<div class="gl">
-<div class="gtop">
-<div class="seg" id="gday"><button aria-pressed="true" data-v="0">Windy winter</button><button aria-pressed="false" data-v="1">Sunny summer</button><button aria-pressed="false" data-v="2">Calm &amp; pricey</button></div>
-<div class="clock"><span id="gclock">00:00</span><small>hour <b id="ghr">1</b> of 24</small></div>
+<div class="sh"><div><p class="kicker">Interactive game</p><h2>Build a Power-to-X plant. Run it for a week. See if it pays.</h2></div><p>Pick a market, design the plant, set your trading strategy and press run. The plant then operates hour by hour for 168 hours against weather, spot prices, grid calls and EU green-hydrogen rules. The bill comes at the end.</p></div>
+<div class="px">
+<div class="pxtabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="0"><span>1</span>Market</button>
+<button role="tab" aria-selected="false" data-t="1"><span>2</span>Plant</button>
+<button role="tab" aria-selected="false" data-t="2"><span>3</span>Strategy</button>
+<button role="tab" aria-selected="false" data-t="3" id="pxtres" disabled><span>4</span>Results</button>
 </div>
-<svg id="hub" viewBox="0 0 900 450" role="img" aria-label="Energy flows this hour between wind, solar, the grid, the power hub, local demand, heat pumps, the electrolyser, grid export and curtailment"><g id="flows"></g><g id="boxes"></g></svg>
-<div class="pricebar"><div class="pbh"><span>Spot price today, €/MWh</span><span id="gpnow"></span></div><svg id="gprice" viewBox="0 0 720 120" preserveAspectRatio="none"></svg><div class="pbx"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+
+<div class="pxpane" data-p="0">
+<p class="pxq">Where do you build?</p>
+<div class="opts" data-k="site">
+<button data-v="dk" aria-pressed="true"><b>Western Denmark</b><span>Strong wind, volatile prices, frequent negative hours. District heating everywhere and well-paid grid services.</span></button>
+<button data-v="es" aria-pressed="false"><b>Southern Spain</b><span>Excellent sun, prices crash at midday and climb in the evening. Little demand for waste heat.</span></button>
+<button data-v="no" aria-pressed="false"><b>Northern Norway</b><span>Hydropower keeps grid prices low and steady, often close to the €20 green threshold. Little sun.</span></button>
 </div>
-<div class="gr">
-<div><p class="simtitle" style="margin-bottom:8px">Electrolyser this hour</p><div class="seg" id="gel"><button aria-pressed="false" data-v="0">Off</button><button aria-pressed="false" data-v="0.5">50%</button><button aria-pressed="true" data-v="1">100%</button></div></div>
-<label class="tog"><input type="checkbox" id="gres"><span><b>Offer 10 MW as grid reserve</b><small id="gresp"></small></span></label>
-<div class="gbtns"><button class="pill" id="grun">Run this hour</button><button class="pill ghost" id="grun6">Run 6 hours</button></div>
-<div class="reads">
-<div class="read"><span>Cash</span><b id="gcash">€0</b></div>
-<div class="read"><span>Hydrogen</span><b id="gh2" style="font-size:20px">0 / 10 t</b></div>
+<p class="pxq">What kind of week?</p>
+<div class="opts small" data-k="scen">
+<button data-v="normal" aria-pressed="true"><b>Normal week</b><span>Typical weather and prices.</span></button>
+<button data-v="storm" aria-pressed="false"><b>Storm week</b><span>Lots of wind, prices go negative.</span></button>
+<button data-v="crisis" aria-pressed="false"><b>Gas crisis</b><span>Spot prices more than double.</span></button>
+<button data-v="random" aria-pressed="false"><b>Surprise me</b><span>A random week, every time.</span></button>
 </div>
-<div class="h2bar"><i id="gh2bar"></i></div>
-<p class="glog" id="glog" aria-live="polite">The contract: deliver 10 tonnes of hydrogen by midnight. Missing tonnes cost €4,000 each. Grid power costs the spot price plus €15/MWh in fees.</p>
-<details class="rules"><summary>How it works</summary><p>Wind and sun first supply local demand and the heat pumps (heat sells at €40/MWh). The electrolyser then runs at your setting, using about 55 kWh of electricity per kilogram of hydrogen. Any shortfall is imported from the grid, any surplus is exported, both limited to 30 MW. Power beyond that is curtailed and wasted.</p><p>Offering reserve pays a standby fee every hour. If the grid calls on you, the electrolyser drops 10 MW for the hour and you are paid for that energy, but you lose the hydrogen. The electrolyser must be running at 50% or more to offer reserve.</p></details>
 </div>
-<div class="gend" id="gend" hidden>
-<div class="gendc">
-<p class="kicker">End of day</p>
-<h3 id="gendt"></h3>
-<div class="gscore"><div><span>Your profit</span><b id="gyou"></b></div><div><span>My optimiser</span><b id="gopt"></b></div></div>
-<p id="gendm" class="mute"></p>
-<ul id="gendl" class="gendl"></ul>
-<div class="gbtns"><button class="btn dark" id="gagain">Play again</button><button class="btn dline" id="gnext">Try another day</button></div>
+
+<div class="pxpane" data-p="1" hidden>
+<div class="sl3">
+<label>Wind farm <output id="o_wind"></output><input type="range" id="s_wind" min="0" max="200" step="10" value="80"></label>
+<label>Solar park <output id="o_solar"></output><input type="range" id="s_solar" min="0" max="200" step="10" value="60"></label>
+<label>Electrolyser <output id="o_el"></output><input type="range" id="s_el" min="5" max="100" step="5" value="40"></label>
 </div>
+<p class="pxq">Electrolyser technology</p>
+<div class="opts" data-k="tech">
+<button data-v="alk" aria-pressed="true"><b>Alkaline</b><span>Cheapest and proven. 52 kWh/kg, minimum load 20%. Qualifies for slower reserves (mFRR).</span></button>
+<button data-v="pem" aria-pressed="false"><b>PEM</b><span>Responds in seconds, runs down to 5%. 55 kWh/kg, higher cost. Can deliver fast frequency reserve (FCR).</span></button>
+<button data-v="soec" aria-pressed="false"><b>Solid oxide (SOEC)</b><span>Most efficient: 39 kWh/kg plus steam. Expensive, minimum load 30%, and hates thermal cycling.</span></button>
+</div>
+<p class="pxq">What do you sell?</p>
+<div class="opts" data-k="prod">
+<button data-v="h2" aria-pressed="true"><b>Hydrogen by pipeline</b><span>€6/kg green. Fixed flat delivery contract at 50% of capacity, €3/kg penalty for shortfalls.</span></button>
+<button data-v="meoh" aria-pressed="false"><b>E-methanol for shipping</b><span>Best value, about €6.6/kg H₂. The synthesis loop must get at least 40% feed or it trips.</span></button>
+<button data-v="nh3" aria-pressed="false"><b>E-ammonia</b><span>About €5/kg H₂. Haber-Bosch loop flexes down to 20%, a global commodity with no delivery penalty.</span></button>
+</div>
+<p class="pxq">Hydrogen storage</p>
+<div class="opts small" data-k="stor">
+<button data-v="0" aria-pressed="false"><b>None</b><span>Cheapest, no buffer.</span></button>
+<button data-v="12" aria-pressed="true"><b>12 hours</b><span>Rides through a calm evening.</span></button>
+<button data-v="48" aria-pressed="false"><b>48 hours</b><span>Bridges a windless spell. Costly.</span></button>
+</div>
+</div>
+
+<div class="pxpane" data-p="2" hidden>
+<p class="pxq">Grid connection</p>
+<div class="opts small" data-k="grid">
+<button data-v="island" aria-pressed="false"><b>Island</b><span>No grid at all. Fully green, no market.</span></button>
+<button data-v="export" aria-pressed="false"><b>Export only</b><span>Sell surplus power, never buy.</span></button>
+<button data-v="both" aria-pressed="true"><b>Import and export</b><span>Trade both ways on the spot market.</span></button>
+</div>
+<div class="sl3">
+<label>Grid connection size <output id="o_gc"></output><input type="range" id="s_gc" min="10" max="100" step="5" value="40"></label>
+<label>Price limit <output id="o_th"></output><input type="range" id="s_th" min="0" max="250" step="5" value="90"></label>
+</div>
+<p class="note dk">Below the price limit you make hydrogen, buying grid power if allowed. Above it you sell your renewable power instead. Grid power only counts as green when the spot price is €20/MWh or less (EU hourly matching rule).</p>
+<p class="pxq">Grid services</p>
+<div class="opts small" data-k="svc">
+<button data-v="none" aria-pressed="true"><b>None</b><span>Just make hydrogen.</span></button>
+<button data-v="mfrr" aria-pressed="false"><b>mFRR reserve</b><span>Hold 20% ready to cut on request. Paid to stand by.</span></button>
+<button data-v="fcr" aria-pressed="false"><b>FCR reserve</b><span>±10% in seconds. Best paid, PEM only, caps load at 90%.</span></button>
+</div>
+<p class="pxq">Waste heat</p>
+<div class="opts small" data-k="heat">
+<button data-v="0" aria-pressed="true"><b>Vent it</b><span>Cooling towers, no revenue.</span></button>
+<button data-v="1" aria-pressed="false"><b>Sell to district heating</b><span>Recover about 70% of stack heat.</span></button>
+</div>
+</div>
+
+<div class="pxpane" data-p="3" hidden>
+<div class="res">
+<div class="reshead"><div><p class="kicker" id="r_grade"></p><h3 id="r_big"></h3><p id="r_sub" class="rsub"></p></div><div class="badge" id="r_badge"></div></div>
+<div class="wk"><div class="wkh"><span>Your week, hour by hour</span><span class="lg"><i class="c1"></i>Spot price <i class="c2"></i>Renewables <i class="c3"></i>Electrolyser <i class="c4"></i>H₂ storage</span></div><svg id="wkc" viewBox="0 0 840 220" preserveAspectRatio="none"></svg><div class="pbx"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+<div class="kp" id="r_kpi"></div>
+<div class="r2">
+<div><p class="pxq">Where the money went, per year</p><div id="r_wf" class="wf"></div></div>
+<div><p class="pxq">Engineer's debrief</p><ul id="r_tips" class="tips"></ul></div>
+</div>
+<div class="gbtns"><button class="pill" id="r_tweak">Tweak the design</button><button class="pill ghost" id="r_opt">Use the optimal price limit</button><button class="pill ghost" id="r_again">Run another week</button></div>
+</div>
+</div>
+
+<div class="pxbar">
+<div id="pxsum"></div>
+<button class="pill" id="pxrun">Run the week</button>
 </div>
 </div>
 </div></section>
@@ -334,138 +426,222 @@
 <script>
 {
 const $=i=>document.getElementById(i);
-const DAYS=[
- {name:'Windy winter',sum:false,hp:12,rmul:1,
-  p:[38,30,22,12,-4,6,40,85,95,70,55,48,45,50,62,85,120,165,150,110,80,62,50,42],
-  w:[.85,.88,.9,.92,.93,.9,.82,.75,.7,.62,.55,.5,.45,.42,.4,.38,.36,.4,.5,.6,.7,.78,.82,.85]},
- {name:'Sunny summer',sum:true,hp:5,rmul:1,
-  p:[55,48,42,40,42,50,62,70,45,20,5,-8,-15,-10,2,25,60,95,140,170,130,95,75,62],
-  w:[.3,.28,.25,.22,.2,.18,.15,.12,.1,.1,.12,.15,.18,.2,.22,.25,.28,.25,.22,.2,.25,.3,.32,.3]},
- {name:'Calm & pricey',sum:false,hp:12,rmul:1.6,
-  p:[95,88,82,80,85,100,140,190,210,170,140,125,120,125,140,180,230,260,240,190,150,125,110,100],
-  w:[.12,.1,.08,.08,.07,.06,.06,.07,.08,.1,.12,.14,.15,.15,.14,.12,.1,.1,.1,.12,.15,.18,.2,.22]}
-];
-const C={wind:100,solar:60,el:40,cable:40,fee:15,cop:3,heat:40,kwh:55,target:10000,pc:5,pm:3,pen:4,res:10};
-DAYS.forEach((d,i)=>{
-  let s=7+i*13; const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
-  d.act=d.p.map(()=>rnd()<0.27);
-  d.rp=d.p.map((_,h)=>Math.round((5+18*Math.exp(-((h-18)**2)/8)+8*Math.exp(-((h-7.5)**2)/3))*d.rmul));
-  d.solar=d.p.map((_,h)=>{const len=d.sum?8:4.5,pk=d.sum?1:0.3;return C.solar*pk*Math.max(0,Math.cos((h-13)/len*Math.PI/2));});
-  d.load=d.p.map((_,h)=>15+4*Math.exp(-((h-8)**2)/6)+6*Math.exp(-((h-18.5)**2)/5));
-});
-function hour(d,h,el,res){
-  const p=d.p[h], wind=C.wind*d.w[h], solar=d.solar[h], ren=wind+solar, load=d.load[h], hp=d.hp;
-  const called=res&&d.act[h];
-  let elP=C.el*el; if(called) elP=Math.max(0,elP-C.res);
-  let net=ren-(load+hp+elP), imp=0, ex=0, cu=0, throttled=false;
-  if(net>=0){ex=Math.min(C.cable,net);cu=net-ex;}
-  else{imp=-net; if(imp>C.cable){const cut=imp-C.cable;elP=Math.max(0,elP-cut);imp=C.cable;throttled=true;}}
-  const kg=elP*1000/C.kwh;
-  const cash={grid:-imp*(p+C.fee)+ex*p, heat:hp*C.cop*C.heat, res:res?C.res*d.rp[h]:0, act:called?C.res*(p+30):0};
-  return {p,wind,solar,ren,load,hp,elP,imp,ex,cu,kg,called,throttled,cash};
-}
-function h2value(kg0,kg){const a=Math.min(kg0+kg,C.target)-Math.min(kg0,C.target);return a*C.pc+(kg-a)*C.pm;}
-function settle(kg){return -Math.max(0,C.target-kg)*C.pen;}
-// optimiser: shadow-price search on the hydrogen contract
-function optimise(d){
-  let best=null;
-  for(let lam=0;lam<=14;lam+=0.25){
-    let tot=0,kg=0;
-    for(let h=0;h<24;h++){
-      let bo=null;
-      for(const el of [0,.5,1]) for(const res of (el>=.5?[false,true]:[false])){
-        const pa=d.act[h]; d.act[h]=false; const r0=hour(d,h,el,res); d.act[h]=true; const r1=hour(d,h,el,res); d.act[h]=pa;
-        const ev=(r)=>r.cash.grid+r.cash.heat+r.cash.res+r.cash.act+r.kg*(C.pm+lam);
-        const v=res?0.73*ev(r0)+0.27*ev(r1):ev(r0);
-        if(!bo||v>bo.v)bo={v,el,res};
-      }
-      const r=hour(d,h,bo.el,bo.res); const c=r.cash;
-      tot+=c.grid+c.heat+c.res+c.act+h2value(kg,r.kg); kg+=r.kg;
-    }
-    tot+=settle(kg);
-    if(!best||tot>best)best=tot;
+const SITES={
+ dk:{name:'Western Denmark',wm:.40,wv:.11,sp:.55,base:70,k:135,vol:.18,mfrr:18,fcr:30,heat:35},
+ es:{name:'Southern Spain',wm:.24,wv:.07,sp:.85,base:70,k:120,vol:.14,mfrr:8,fcr:16,heat:5},
+ no:{name:'Northern Norway',wm:.34,wv:.09,sp:.22,base:28,k:12,vol:.25,mfrr:6,fcr:12,heat:20}};
+const TECH={
+ alk:{name:'Alkaline',kwh:52,steam:0,min:.20,capex:5000,start:15,fcr:false,mfrr:true,hf:.25},
+ pem:{name:'PEM',kwh:55,steam:0,min:.05,capex:6000,start:3,fcr:true,mfrr:true,hf:.27},
+ soec:{name:'SOEC',kwh:39,steam:8,min:.30,capex:8000,start:260,fcr:false,mfrr:false,hf:.04}};
+const PROD={
+ h2:{name:'Hydrogen by pipeline',green:6.0,grey:2.0,min:0,trip:0},
+ meoh:{name:'E-methanol',green:6.6,grey:1.6,min:.40,trip:200},
+ nh3:{name:'E-ammonia',green:5.0,grey:1.9,min:.20,trip:100}};
+const CAPEX={wind:2900,solar:1250,stor:1.0,grid:250,heat:250}; // € per week (annuity + O&M)
+const FEE=15, GREEN_P=20, GREY_CO2=10;
+const S={site:'dk',scen:'normal',tech:'alk',prod:'h2',stor:'12',grid:'both',svc:'none',heat:'0'};
+let seed=1;
+// ---------- weather and prices ----------
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
+function week(siteKey,scen,sd){
+  const st=SITES[siteKey], r=rng(sd), N=168;
+  const wm=scen==='storm'?Math.min(.62,st.wm*1.6):st.wm;
+  let w=wm, wind=[], solar=[], price=[], cloud=1;
+  for(let t=0;t<N;t++){
+    w+=0.12*(wm-w)+st.wv*(r()-.5)*1.1; w=Math.max(.02,Math.min(.97,w)); wind.push(w);
+    const h=t%24; if(h===0) cloud=.35+.65*r();
+    solar.push(st.sp*cloud*Math.max(0,Math.cos((h-13)/7*Math.PI/2))**1.3);
   }
-  return best;
+  for(let t=0;t<N;t++){
+    const h=t%24, day=1+.18*Math.exp(-((h-8)**2)/5)+.32*Math.exp(-((h-19)**2)/6)-.12*Math.exp(-((h-3)**2)/8);
+    const sys=.9*(wind[t]-wm)+.8*(solar[t]-st.sp*.3);
+    let p=st.base*day-st.k*sys+st.base*st.vol*(r()-.5)*2;
+    if(scen==='crisis')p=p*2.3+40;
+    if(scen==='storm')p-=st.k*.12;
+    price.push(Math.round(Math.max(-60,Math.min(450,p))));
+  }
+  return {wind,solar,price};
 }
-let D=0,H=0,cash=0,kg=0,log=[],stat;
-function reset(){H=0;cash=0;kg=0;stat={cu:0,imp:0,impCost:0,res:0,ex:0,calls:0,thr:0};$('gend').hidden=true;$('glog').textContent='The contract: deliver 10 tonnes of hydrogen by midnight. Missing tonnes cost €4,000 each. Grid power costs the spot price plus €15/MWh in fees.';log=[];draw(preview());}
-const eur=v=>(v<0?'−€':'€')+Math.round(Math.abs(v)).toLocaleString('en-US');
-function choice(){const el=+[...$('gel').children].find(b=>b.getAttribute('aria-pressed')==='true').dataset.v;const res=$('gres').checked&&el>=.5;return{el,res};}
-function preview(){const c=choice();const d=DAYS[D];const pa=d.act[H];d.act[H]=false;const r=hour(d,Math.min(H,23),c.el,c.res);d.act[H]=pa;return r;}
-const W=200,BH=64;
-const B={wind:{x:10,y:40,t:'Wind'},solar:{x:10,y:190,t:'Solar'},grid:{x:10,y:340,t:'Grid import'},hub:{x:350,y:160,t:'Power hub'},
- load:{x:690,y:5,t:'Local demand'},hp:{x:690,y:95,t:'Heat pumps → heat'},el:{x:690,y:185,t:'Electrolyser → H₂'},ex:{x:690,y:275,t:'Grid export'},cu:{x:690,y:365,t:'Curtailed'}};
-function path(x1,y1,x2,y2){const m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
-function draw(r){
-  const d=DAYS[D], hh=Math.min(H,23);
-  $('gclock').textContent=String(hh).padStart(2,'0')+':00'; $('ghr').textContent=Math.min(H+1,24);
-  const wd=v=>Math.max(2,v*0.42);
-  const ins=[['wind',r.wind,'#F3F5F8'],['solar',r.solar,'#E6ECF3'],['grid',r.imp,'#8D99AB']];
-  const outs=[['load',r.load,'#F3F5F8'],['hp',r.hp,'#C9D4E2'],['el',r.elP,'#E6ECF3'],['ex',r.ex,'#B7C1CF'],['cu',r.cu,'#8D99AB']];
-  let g='';
-  ins.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B[k].x+W,B[k].y+BH/2,B.hub.x,B.hub.y+BH/2+(i-1)*16)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='grid'?'6 8':'14 14'}" opacity=".9"/>`;});
-  outs.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B.hub.x+W,B.hub.y+BH/2+(i-2)*10,B[k].x,B[k].y+BH/2)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='cu'?'4 8':'14 14'}" opacity=".9"/>`;});
-  $('flows').innerHTML=g;
-  const val={wind:r.wind,solar:r.solar,grid:r.imp,load:r.load,hp:r.hp,el:r.elP,ex:r.ex,cu:r.cu};
-  $('boxes').innerHTML=Object.entries(B).map(([k,b])=>{const big=k==='hub';const v=big?Math.round(r.ren)+' MW renewable':Math.round(val[k])+' MW';
-    return `<g class="box"><rect x="${b.x}" y="${b.y}" width="${W}" height="${BH}" rx="14" ${big?'style="fill:#F3F5F8;stroke:#F3F5F8"':''}/><text x="${b.x+16}" y="${b.y+28}" ${big?'style="fill:#333F50"':''}>${b.t}</text><text class="v" x="${b.x+16}" y="${b.y+49}" ${big?'style="fill:#4A5870"':''}>${v}</text></g>`;}).join('');
-  // price chart
-  const mx=Math.max(...d.p), mn=Math.min(0,...d.p), sc=v=>110-(v-mn)/(mx-mn)*100, z=sc(0);
-  let s=`<line x1="0" x2="720" y1="${z}" y2="${z}" stroke="#4A5870" stroke-width="1"/>`;
-  d.p.forEach((v,i)=>{const y=sc(v),top=Math.min(y,z),ht=Math.max(2,Math.abs(z-y));
-    const col=i===hh&&H<24?'#FFFFFF':i<H?'#5D6B80':'#8D99AB';
-    s+=`<rect x="${i*30+3}" y="${top}" width="24" height="${ht}" rx="3" fill="${col}"/>`;});
-  $('gprice').innerHTML=s;
-  $('gpnow').textContent=H<24?`now ${d.p[hh]} €/MWh`:'';
-  $('gresp').textContent=H<24?`Standby fee ${eur(C.res*d.rp[hh])} this hour${choice().el<.5?' · needs electrolyser at 50%+':''}`:'';
-  $('gcash').textContent=eur(cash); $('gh2').textContent=(kg/1000).toFixed(1)+' / 10 t';
-  $('gh2bar').style.width=Math.min(100,kg/C.target*100)+'%';
-  $('gcash').style.color=cash<0?'#F2B8B5':'#fff';
+// ---------- plant simulation ----------
+function sim(cfg,wk,th){
+  const st=SITES[cfg.site], te=TECH[cfg.tech], pr=PROD[cfg.prod];
+  const E=cfg.el, svc=(cfg.svc==='fcr'&&!te.fcr)||(cfg.svc==='mfrr'&&!te.mfrr)?'none':cfg.svc;
+  const integ=cfg.tech==='soec'&&cfg.prod!=='h2';
+  const kwh=te.kwh+(integ?0:te.steam);
+  const rate=E*1000/kwh; // kg/h at full load
+  const storCap=rate*cfg.stor, G=cfg.grid==='island'?0:cfg.gc;
+  const canImp=cfg.grid==='both', canExp=cfg.grid!=='island';
+  const cap=svc==='fcr'?.9*E:E, R=svc==='mfrr'?.2*E:svc==='fcr'?.1*E:0;
+  const contract=.5*rate, S0=.6*rate;
+  const r=rng(9973+cfg.seed);
+  let store=storCap*.5, on=false, loopOn=true, hist=[];
+  const o={kg:0,greenMWh:0,MWh:0,imp:0,impCost:0,exp:0,expRev:0,cu:0,ren:0,starts:0,trips:0,flare:0,short:0,merch:0,res:0,act:0,heat:0,feed:0,hours:0,
+    load:[],stor:[],renA:[]};
+  for(let t=0;t<168;t++){
+    const p=wk.price[t], ren=cfg.wind*wk.wind[t]+cfg.solar*wk.solar[t];
+    let target;
+    if(p>th&&canExp) target=Math.max(0,ren-G); else target=cap;
+    const impAv=canImp&&p<=th?G:0;
+    let P=Math.min(target,ren+impAv);
+    if(P<te.min*E)P=0;
+    let resOK=false;
+    if(svc==='mfrr'&&P>=te.min*E+R){resOK=true;}
+    if(svc==='fcr'&&P>=te.min*E+R&&P<=.9*E){resOK=true;}
+    if(resOK){o.res+=R*(svc==='fcr'?st.fcr:st.mfrr);
+      if(svc==='mfrr'&&r()<.06){P-=R;o.act+=R*(p+50);}}
+    if(P>0&&!on)o.starts++; on=P>0;
+    let imp=0,exp=0,cu=0;
+    if(P<=ren){const sur=ren-P; exp=canExp&&p>0?Math.min(G,sur):0; cu=sur-exp;}
+    else imp=P-ren;
+    const green=Math.min(P,ren)+(p<=GREEN_P?imp:0);
+    o.greenMWh+=green;o.MWh+=P;o.imp+=imp;o.impCost+=imp*(p+FEE);o.exp+=exp;o.expRev+=exp*p;o.cu+=cu;o.ren+=ren;
+    if(cfg.heat==='1')o.heat+=P*te.hf*.7*st.heat;
+    const prod=P*1000/kwh; o.kg+=prod; if(P>0)o.hours++;
+    // downstream
+    if(cfg.prod==='h2'){
+      let need=contract, avail=prod;
+      if(avail>=need){let ex=avail-need;const room=storCap-store,put=Math.min(room,ex);store+=put;ex-=put;o.merch+=ex;o.feed+=need;}
+      else{const draw=Math.min(store,need-avail);store-=draw;o.feed+=avail+draw;o.short+=need-avail-draw;}
+    }else{
+      const mn=pr.min*rate;
+      hist.push(prod);if(hist.length>24)hist.shift();
+      if(prod+store<mn){const put=Math.min(storCap-store,prod);store+=put;o.flare+=prod-put;if(loopOn)o.trips++;loopOn=false;}
+      else{
+        loopOn=true;
+        const avg=hist.reduce((a,b)=>a+b,0)/hist.length;
+        const desired=storCap>0?Math.max(mn,Math.min(rate,avg)):prod;
+        let feed=Math.min(desired,prod+store);
+        if(prod>=feed){let ex=prod-feed;const put=Math.min(storCap-store,ex);store+=put;ex-=put;const more=Math.min(ex,rate-feed);feed+=more;ex-=more;o.flare+=ex;}
+        else store-=feed-prod;
+        if(feed<mn){const d=mn-feed,draw=Math.min(store,d);store-=draw;feed+=draw;}
+        o.feed+=feed;
+      }
+    }
+    o.load.push(P/E);o.stor.push(storCap>0?store/storCap:0);o.renA.push(ren);
+  }
+  // money, per week
+  const gs=o.MWh>0?o.greenMWh/o.MWh:1;
+  const sold=o.feed, val=sold*(gs*pr.green+(1-gs)*pr.grey);
+  const capex=E*te.capex+cfg.wind*CAPEX.wind+cfg.solar*CAPEX.solar+storCap*CAPEX.stor+G*CAPEX.grid+(cfg.heat==='1'?E*CAPEX.heat:0);
+  const m={product:val,merchant:o.merch*3*gs+o.merch*0*(1-gs),export:o.expRev,heat:o.heat,services:o.res+o.act,
+    grid:-o.impCost,penalty:-(o.short*3)-(o.trips*pr.trip*E)-(o.starts*te.start*E),capex:-capex};
+  const W=Object.values(m).reduce((a,b)=>a+b,0);
+  const renCost=cfg.wind*CAPEX.wind+cfg.solar*CAPEX.solar, lcoe=o.ren>0?renCost/o.ren:0;
+  const ownUsed=o.MWh-o.imp;
+  const h2side=E*te.capex+storCap*CAPEX.stor+(cfg.heat==='1'?E*CAPEX.heat:0)+o.starts*te.start*E;
+  const lcoh=o.kg>0?(h2side+o.impCost+ownUsed*lcoe-o.heat-o.res-o.act)/o.kg:0;
+  return {o,m,W,year:W*52,gs,lcoh,lcoe,capex,svc,integ,kwh,rate,storCap,flh:o.MWh/E*52,cuPct:o.ren>0?o.cu/o.ren:0};
 }
-function step(){
-  if(H>=24)return;
-  const d=DAYS[D], c=choice(), r=hour(d,H,c.el,c.res), cc=r.cash;
-  const hv=h2value(kg,r.kg), tot=cc.grid+cc.heat+cc.res+cc.act+hv;
-  cash+=tot; kg+=r.kg;
-  stat.cu+=r.cu; stat.imp+=r.imp; stat.impCost+=r.imp*(r.p+C.fee); stat.ex+=r.ex; stat.res+=cc.res+cc.act; if(r.called)stat.calls++; if(r.throttled)stat.thr++;
-  let m=`${String(H).padStart(2,'0')}:00 · ${tot>=0?'+':''}${eur(tot)}. `;
-  if(r.called) m+=`The grid called your reserve: the electrolyser dropped 10 MW and you were paid ${eur(cc.act)}. `;
-  if(r.imp>0.5) m+=`Imported ${Math.round(r.imp)} MWh at ${r.p} €/MWh plus fees. `;
-  if(r.ex>0.5) m+=r.p<0?`Exported ${Math.round(r.ex)} MWh at a negative price, which cost you money. `:`Sold ${Math.round(r.ex)} MWh to the grid. `;
-  if(r.cu>0.5) m+=`${Math.round(r.cu)} MWh of clean power wasted. `;
-  if(r.throttled) m+='The grid connection was full, so the electrolyser was throttled. ';
-  $('glog').textContent=m;
-  H++;
-  if(H>=24){draw(r);finish();return;}
-  draw(preview());
+function cfg(){return {...S,stor:+S.stor,wind:+$('s_wind').value,solar:+$('s_solar').value,el:+$('s_el').value,gc:+$('s_gc').value,seed};}
+// ---------- UI ----------
+const eurM=v=>{const a=Math.abs(v);return (v<0?'−':'+')+'€'+(a>=1e6?(a/1e6).toFixed(1)+' m':Math.round(a/1e3)+'k');};
+const eur0=v=>(v<0?'−€':'€')+Math.round(Math.abs(v)).toLocaleString('en-US');
+function labels(){
+  $('o_wind').textContent=$('s_wind').value+' MW';$('o_solar').textContent=$('s_solar').value+' MW';$('o_el').textContent=$('s_el').value+' MW';
+  $('o_gc').textContent=$('s_gc').value+' MW';$('o_th').textContent=$('s_th').value+' €/MWh';
+  const c=cfg(),te=TECH[c.tech];
+  const capex=c.el*(te.capex/5000*2.0)+c.wind*1.3+c.solar*.6;
+  $('pxsum').innerHTML=`<b>${c.el} MW ${te.name}</b> · ${c.wind} MW wind · ${c.solar} MW solar · ${PROD[c.prod].name}<br><span>Investment about €${Math.round(capex)} m · ${SITES[c.site].name}</span>`;
+  // disable invalid services
+  [...document.querySelectorAll('[data-k="svc"] button')].forEach(b=>{const v=b.dataset.v;b.disabled=(v==='fcr'&&!te.fcr)||(v==='mfrr'&&!te.mfrr);if(b.disabled&&S.svc===v){S.svc='none';press('svc','none');}});
+  $('s_gc').disabled=S.grid==='island';$('s_th').disabled=S.grid==='island';
 }
-function finish(){
-  const pen=settle(kg); cash+=pen;
-  const opt=optimise(DAYS[D]);
-  
-  const g=(opt-cash)/Math.max(Math.abs(opt),20000);
-  $('gendt').textContent=g<=0?'You beat the optimiser.':g<0.08?'So close to the optimum.':g<0.3?'A solid day of trading.':'Room to improve. Try again?';
-  $('gyou').textContent=eur(cash); $('gopt').textContent=eur(opt);
-  $('gendm').textContent=`Hydrogen delivered: ${(kg/1000).toFixed(1)} of 10 t${pen<0?`, contract penalty ${eur(pen)}`:''}.`;
-  const tips=[];
-  if(stat.cu>5) tips.push(`${Math.round(stat.cu)} MWh of clean power was curtailed. Running the electrolyser in the windiest or sunniest hours turns that waste into hydrogen.`);
-  if(stat.impCost/Math.max(1,stat.imp)>120) tips.push(`Your grid power cost an average of ${Math.round(stat.impCost/stat.imp)} €/MWh. Shifting electrolysis to the cheapest hours cuts that sharply.`);
-  if(stat.res<1) tips.push('You never offered reserve. Standing by for the grid pays every hour, and is often worth more than the hydrogen you might lose.');
-  else tips.push(`Standby and activation payments earned you ${eur(stat.res)} (${stat.calls} call${stat.calls===1?'':'s'} from the grid).`);
-  if(opt<0) tips.push('On a calm, expensive day even the best strategy loses money. This is exactly why storage, flexible demand and long-term power contracts matter.');
-  if(pen<0) tips.push('Missing the hydrogen contract is expensive. Secure the volume early in cheap hours, then trade around it.');
-  $('gendl').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
-  $('gend').hidden=false;
+function press(k,v){document.querySelectorAll(`[data-k="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[g.dataset.k]=b.dataset.v;press(g.dataset.k,b.dataset.v);labels();}));
+['s_wind','s_solar','s_el','s_gc','s_th'].forEach(i=>$(i).addEventListener('input',labels));
+function tab(n){document.querySelectorAll('.pxtabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===n));document.querySelectorAll('.pxpane').forEach(p=>p.hidden=+p.dataset.p!==n);
+  $('pxrun').textContent=n===3?'Run again':n<2?'Next':'Run the week';}
+document.querySelector('.pxtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)tab(+b.dataset.t);});
+
+function curTab(){return +[...document.querySelectorAll('.pxtabs button')].find(b=>b.getAttribute('aria-selected')==='true').dataset.t;}
+$('pxrun').addEventListener('click',()=>{const n=curTab();if(n<2){tab(n+1);return;}run();});
+function scenSeed(){const base={dk:11,es:23,no:37}[S.site]*100+{normal:1,storm:2,crisis:3}[S.scen==='random'?'normal':S.scen];return base;}
+let anim=null,last=null;
+function run(fresh){
+  if(S.scen==='random'||fresh)seed=Math.floor(Math.random()*1e6)+1; else seed=scenSeed();
+  const scen=S.scen==='random'?['normal','storm','crisis'][seed%3]:S.scen;
+  const c=cfg(), wk=week(c.site,scen,seed), th=+$('s_th').value;
+  const R=sim(c,wk,th);
+  // best price limit for this design and week
+  let best={th,year:R.year};
+  if(c.grid!=='island')for(let x=0;x<=250;x+=5){const y=sim(c,wk,x).year;if(y>best.year+1)best={th:x,year:y};}
+  last={c,wk,R,best,scen};
+  $('pxtres').disabled=false;tab(3);show(last);
+  document.getElementById('game').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
-function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);});}
-seg('gday',v=>{D=+v;reset();});
-seg('gel',()=>{if(choice().el<.5)$('gres').checked=false;if(H<24)draw(preview());});
-$('gres').addEventListener('change',()=>{if($('gres').checked&&choice().el<.5){$('gres').checked=false;}if(H<24)draw(preview());});
-$('grun').addEventListener('click',step);
-$('grun6').addEventListener('click',()=>{for(let i=0;i<6&&H<24;i++)step();});
-$('gagain').addEventListener('click',reset);
-$('gnext').addEventListener('click',()=>{const n=(D+1)%3;$('gday').children[n].click();});
-reset();
+function show({c,wk,R,best,scen}){
+  const o=R.o, te=TECH[c.tech], pr=PROD[c.prod], st=SITES[c.site];
+  const roi=R.year/(-R.m.capex*52);
+  const grade=roi>.25?['Power-to-X legend','A']:roi>.08?['Senior energy engineer','B']:roi>0?['Bankable, just','C']:roi>-.25?['Needs a subsidy','D']:['Back to the drawing board','E'];
+  $('r_badge').textContent=grade[1];$('r_badge').dataset.g=grade[1];
+  $('r_grade').textContent=grade[0]+' · '+st.name+' · '+({normal:'normal week',storm:'storm week',crisis:'gas crisis week'})[scen];
+  $('r_sub').textContent=`That is ${eur0(R.W)} this week, scaled to a full year. Return on capital ${Math.round(roi*100)}% a year.`;
+  // count-up
+  const target=R.year, el=$('r_big'); const pre=target>=0?(roi>.25?'Wow. ':''):'Ouch. ';
+  const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;
+  cancelAnimationFrame(anim);
+  const stepA=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-(1-k)**3;el.textContent=pre+(target>=0?eurM(target*e)+' profit a year':eurM(-target*e).replace('+','')+' lost a year');el.className=target>=0?'pos':'neg';drawWeek(wk,o,c,Math.ceil(168*e));if(k<1)anim=requestAnimationFrame(stepA);};
+  anim=requestAnimationFrame(stepA);
+  // KPIs
+  const k=[
+   ['Hydrogen per year',Math.round(o.kg*52/1000).toLocaleString('en-US')+' t'],
+   ['Levelised cost (LCOH)','€'+R.lcoh.toFixed(2)+'/kg'],
+   ['Your renewable power cost','€'+Math.round(R.lcoe)+'/MWh'],
+   ['Full-load hours',Math.round(R.flh).toLocaleString('en-US')+' h/yr'],
+   ['Certified green (RFNBO)',Math.round(R.gs*100)+'%'],
+   ['Renewables curtailed',Math.round(R.cuPct*100)+'%'],
+   ['CO₂ avoided',Math.round(o.kg*52*R.gs*GREY_CO2/1000).toLocaleString('en-US')+' t/yr'],
+   ['Cold starts this week',o.starts],
+   [c.prod==='h2'?'Delivery shortfall':'Synthesis trips',c.prod==='h2'?(o.short/1000).toFixed(1)+' t':o.trips]];
+  $('r_kpi').innerHTML=k.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  // waterfall
+  const rows=[['Product sales',R.m.product],['Merchant H₂',R.m.merchant],['Power exports',R.m.export],['District heat',R.m.heat],['Grid services',R.m.services],['Grid power bought',R.m.grid],['Penalties, trips, starts',R.m.penalty],['Capital and O&M',R.m.capex]].filter(x=>Math.abs(x[1])>1);
+  const mx=Math.max(...rows.map(x=>Math.abs(x[1])));
+  $('r_wf').innerHTML=rows.map(([a,v])=>`<div class="wr"><span>${a}</span><div class="wb"><i class="${v<0?'n':'p'}" style="width:${Math.max(2,Math.abs(v)/mx*100)}%"></i></div><b class="${v<0?'n':'p'}">${eurM(v*52)}</b></div>`).join('')+`<div class="wr tot"><span>Profit</span><div></div><b class="${R.year<0?'n':'p'}">${eurM(R.year)}</b></div>`;
+  // debrief
+  const tips=[], E=c.el;
+  const greenVal=pr.green;
+  tips.push(`Your hydrogen costs <b>€${R.lcoh.toFixed(2)}/kg</b> to make, against a green value of €${greenVal.toFixed(1)}/kg as ${pr.name.toLowerCase()}. ${R.lcoh<greenVal?'That margin is your business.':'Until LCOH falls below the selling value, every kilogram loses money.'}`);
+  if(R.m.export>R.m.product*0.8&&R.m.export>0)tips.push(`This week your wind and solar earned <b>${eurM(R.m.export*52)}</b> a year selling power, ${R.m.export>R.m.product?'more than':'almost as much as'} the hydrogen business. When power prices are high, every MWh fed to the electrolyser has a high opportunity cost. That is why the price limit is the most important lever in Power-to-X operation.`);
+  if(R.flh<3500)tips.push(`The electrolyser ran only <b>${Math.round(R.flh).toLocaleString('en-US')} full-load hours</b> a year. Below about 4,000 hours, capital cost dominates LCOH. More renewables relative to the electrolyser, storage, or cheap grid hours would raise utilisation.`);
+  if(R.cuPct>.1)tips.push(`<b>${Math.round(R.cuPct*100)}% of your renewable power was curtailed.</b> ${c.grid==='island'?'An island plant has nowhere to send surplus: a bigger electrolyser, or a grid connection,':'A bigger electrolyser or grid connection'} would turn that waste into revenue.`);
+  if(R.gs<.97)tips.push(`Only <b>${Math.round(R.gs*100)}% of your output is RFNBO-certified.</b> Under hourly matching, grid power only counts as renewable when the day-ahead price is at or below €20/MWh. The rest sells at grey prices (${pr.name==='Hydrogen by pipeline'?'€2/kg':'about a quarter of the green value'}). Lower your price limit or add renewables.`);
+  if(c.tech==='soec'&&o.starts>3)tips.push(`SOEC stacks run at 700–850 °C and degrade with every thermal cycle. <b>${o.starts} cold starts</b> cost ${eurM(-o.starts*te.start*E*52)} a year in stack wear. SOEC suits steady power: hydro, nuclear, or a big storage buffer.`);
+  if(c.tech==='soec'&&!R.integ)tips.push('SOEC needs steam. Without heat from a methanol or ammonia synthesis loop, it pays about 8 kWh/kg extra to raise steam electrically, wiping out much of its efficiency advantage.');
+  if(c.tech==='soec'&&R.integ)tips.push('Good pairing: the exothermic synthesis loop supplies steam to the SOEC, so it runs at about 39 kWh/kg, roughly 25% less electricity than low-temperature electrolysis.');
+  if(o.trips>0)tips.push(`Your ${pr.name.toLowerCase()} loop <b>tripped ${o.trips} times</b> because hydrogen feed fell below its ${pr.min*100}% minimum. Each restart costs time and money. Hydrogen storage decouples the variable electrolyser from the steady synthesis.`);
+  if(c.prod==='h2'&&o.short>0)tips.push(`You missed <b>${(o.short/1000).toFixed(1)} t</b> of contracted pipeline delivery this week. Industrial offtakers need a flat supply, which is why storage or a firm grid back-up matters.`);
+  if(R.svc==='none'&&te.mfrr&&st.mfrr>=15)tips.push(`You left grid-service money on the table. In this market, offering 20% of the electrolyser as mFRR reserve pays about €${st.mfrr}/MW per hour just to stand by.`);
+  if(R.svc!=='none'&&o.res>0)tips.push(`Grid services earned <b>${eurM((o.res+o.act)*52)}</b> a year. Electrolysers are fast, large, flexible loads, exactly what a grid full of wind and solar needs.`);
+  if(c.heat==='0'&&c.site==='dk'&&c.tech!=='soec')tips.push(`About ${Math.round(te.hf*100)}% of the electricity entering a low-temperature electrolyser leaves as heat at 60–80 °C. In Denmark, district heating networks will buy it.`);
+  if(c.heat==='1'&&c.site==='es')tips.push('Southern Spain has almost no district heating, so the heat recovery investment earns very little here.');
+  if(c.grid!=='island'&&best.th!==+$('s_th').value&&best.year-R.year>Math.abs(R.year)*.03+20000)tips.push(`<b>Optimiser tip:</b> with this design and week, a price limit of ${best.th} €/MWh would earn ${eurM(best.year-R.year).replace('+','')} more a year.`);
+  tips.push(`Every kilogram of green hydrogen replaces about 10 kg of CO₂ from grey hydrogen made from natural gas. This plant would avoid <b>${Math.round(o.kg*52*R.gs*GREY_CO2/1000).toLocaleString('en-US')} tonnes</b> a year.`);
+  $('r_tips').innerHTML=tips.slice(0,7).map(t=>`<li>${t}</li>`).join('');
+  $('r_opt').hidden=c.grid==='island'||best.th===+$('s_th').value;
+  $('r_opt').textContent=`Use the optimal price limit (${best.th} €/MWh)`;
+}
+function drawWeek(wk,o,c,n){
+  const W=840,H=220,x=t=>t/167*W;
+  const pmx=Math.max(100,...wk.price),pmn=Math.min(0,...wk.price),py=v=>14+(1-(v-pmn)/(pmx-pmn))*(H-28);
+  const rmx=Math.max(1,c.wind+c.solar),ry=v=>H-6-(v/rmx)*(H*.62);
+  const ln=(arr,f,n)=>arr.slice(0,n).map((v,t)=>(t?'L':'M')+x(t).toFixed(1)+' '+f(v).toFixed(1)).join('');
+  let s='';for(let d=1;d<7;d++)s+=`<line x1="${x(d*24)}" x2="${x(d*24)}" y1="0" y2="${H}" stroke="#E3E7ED"/>`;
+  s+=`<line x1="0" x2="${W}" y1="${py(0)}" y2="${py(0)}" stroke="#C9D1DC" stroke-dasharray="4 4"/>`;
+  const area=o.load.slice(0,n).map((v,t)=>`L${x(t).toFixed(1)} ${(H-6-v*(H*.5)).toFixed(1)}`).join('');
+  if(n>1)s+=`<path d="M0 ${H-6}${area}L${x(n-1)} ${H-6}Z" fill="#333F50" opacity=".16"/>`;
+  s+=`<path d="${ln(o.renA,ry,n)}" fill="none" stroke="#7F93AE" stroke-width="1.6"/>`;
+  s+=`<path d="${ln(wk.price,py,n)}" fill="none" stroke="#1F2733" stroke-width="1.8"/>`;
+  if(c.stor>0)s+=`<path d="${ln(o.stor,v=>H-6-v*(H*.5),n)}" fill="none" stroke="#333F50" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  if(n<168&&n>0)s+=`<line x1="${x(n-1)}" x2="${x(n-1)}" y1="0" y2="${H}" stroke="#333F50" stroke-width="2"/>`;
+  $('wkc').innerHTML=s;
+}
+$('r_tweak').addEventListener('click',()=>tab(1));
+$('r_again').addEventListener('click',()=>run(true));
+$('r_opt').addEventListener('click',()=>{if(!last)return;$('s_th').value=last.best.th;labels();seed=last.c.seed;
+  const R=sim({...last.c},last.wk,last.best.th);last={...last,R,c:{...last.c},best:{th:last.best.th,year:R.year}};show(last);});
+labels();
 }
 </script>
 
