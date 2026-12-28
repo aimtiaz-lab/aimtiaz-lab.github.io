@@ -16,7 +16,7 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
-<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#mission" class="hide-s">Mission</a><a href="../#experience" class="hide-s">Experience</a><a href="../#game" class="hide-s">Game</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
 </div></header>
 <section class="slate"><div class="wrap phead">
 <a class="back" href="../#work">← All projects</a>
@@ -33,27 +33,27 @@
 </div>
 <div class="ctl">
 <label for="day">Day of 2025 <output id="dayo"></output></label>
-<input id="day" type="range" min="1" max="365" value="150">
+<input id="day" type="range" min="1" max="365" value="279">
 <label for="thr">Run at full load below <output id="thro"></output></label>
-<input id="thr" type="range" min="200" max="1400" step="10" value="570">
+<input id="thr" type="range" min="200" max="1400" step="10" value="450">
 <div class="reads">
 <div class="read"><span>This day: grid price paid</span><b id="r1"></b></div>
-<div class="read"><span>vs day average</span><b id="r2"></b></div>
+<div class="read"><span>Saving vs the day's average price</span><b id="r2"></b></div>
 <div class="read"><span>Whole year: load factor</span><b id="r3"></b></div>
 <div class="read"><span>Whole year: power bought below average</span><b id="r4"></b></div>
 </div>
 <p class="note">A simple rule replays the plant on real hourly data: full load (52 MW) when power is cheaper than the threshold, otherwise follow the solar output, never below the 11 MW minimum. Prices: DK1 day-ahead 2025 (Energi Data Service). Solar: the 302 MW park profile from the project inputs. The project itself solved the whole year at once with linear optimisation in Pyomo and Gurobi.</p>
 </div>
 </section>
-<section class="kpis"><div class="kpi"><b>+280 MDKK</b><span>net present value over the plant's lifetime</span></div><div class="kpi"><b>15 %</b><span>cheaper grid power, by running in low-price hours</span></div><div class="kpi"><b>5.2 %</b><span>internal rate of return</span></div></section>
+<section class="kpis"><div class="kpi"><b>+280 MDKK</b><span>net present value over the plant's lifetime, about €37 m</span></div><div class="kpi"><b>15 %</b><span>cheaper grid power, by running in low-price hours</span></div><div class="kpi"><b>5.2 %</b><span>internal rate of return</span></div></section>
 <section class="cols"><div><h2>The problem</h2><p>Kassø, in southern Denmark, turns solar power, grid electricity and biogenic CO₂ into e-methanol for shipping. The plant must deliver methanol steadily, while solar output and power prices change every hour. How should it run, and does it pay?</p></div><div><h2>What I did</h2><ul><li>Built a full-year, hour-by-hour optimisation model of the plant that respects its technical limits and production window</li><li>Turned the optimal operation into economics: cost of methanol, net present value, return and payback</li><li>Stress-tested the result with sensitivity analysis, crisis-year electricity prices and different storage designs</li><li>Assessed extra income from helping balance the grid through reserve markets</li></ul></div><div><h2>The outcome</h2><p>The plant is profitable, but only narrowly, and grid electricity is its largest cost. Its real strength is flexibility: the electrolyser moves production into cheap, sunny hours. I recommended long-term methanol contracts, continued sale of surplus power and heat, and sizing the electrolyser for flexibility rather than maximum output.</p></div><div><h2>Tools</h2><div class="chips"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>Linear optimisation</span><span>Techno-economics</span><span>Reserve markets</span></div></div></section>
 
 <nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="greenlab-energy-park.html" style="text-align:right"><span>Next project</span>GreenLab Skive energy park →</a></nav>
 </main>
 <footer class="slate" id="contact"><div class="wrap foot">
-<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<p class="mute" style="font-size:15px">Open to engineering roles in Power-to-X, energy systems and beyond, in Denmark and around the world. Let's talk.</p>
 <a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
-<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+<div class="row"><span>© 2026 Ahmed Imtiaz · Based in Sønderborg, Denmark · Open worldwide</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
 </div></footer>
 <script src="../assets/js/chart.js"></script>
 <script>
@@ -76,7 +76,7 @@ function draw(){
   lineChart($('pw'),{x:hrs,series:[{y:pv,stroke:'none',area:true,fill:'#4A5870'},{y:P,width:3}],xmin:0,xmax:23,ymin:0,ymax,xticks:[0,6,12,18,23],xfmt:v=>String(v).padStart(2,'0')+':00',ylabel:'MW'});
   lineChart($('pr'),{x:hrs,series:[{y:pr,stroke:'#B7C1CF',width:2}],xmin:0,xmax:23,ymin:Math.min(0,Math.min(...pr)),ymax:Math.max(thr,Math.max(...pr))*1.1,yticks:3,hline:[{y:thr,label:'threshold'}],xticks:[0,6,12,18,23],xfmt:v=>String(v).padStart(2,'0')+':00',ylabel:'DKK/MWh'});
   let c=0,b=0;hrs.forEach(h=>{const g=Math.max(0,P[h]-pv[h]);b+=g;c+=g*pr[h];});const avg=pr.reduce((a,v)=>a+v,0)/24;
-  $('r1').textContent=b>0?fmt(c/b)+' DKK':'none bought'; {const d=(1-c/b/avg)*100;$('r2').textContent=b>0?(Math.abs(d)<0.5?'same':(d>0?'−':'+')+fmt(Math.abs(d))+' %'):'solar only';}
+  $('r1').textContent=b>0?fmt(c/b)+' DKK':'none bought'; {const d=(1-c/b/avg)*100;$('r2').textContent=b>0?(Math.abs(d)<0.5?'none':(d>0?fmt(d)+' %':'paid '+fmt(-d)+' % more')):'solar only';}
   if(thr!==lastThr){yr=year(thr);lastThr=thr;}
   $('r3').textContent=fmt(yr.cf*100)+' %'; $('r4').textContent=fmt((1-yr.paid/yr.avg)*100)+' %';
 }
