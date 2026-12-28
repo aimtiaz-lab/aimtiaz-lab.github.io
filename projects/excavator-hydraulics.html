@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excavator hydraulics · Ahmed Imtiaz</title>
+<meta name="description" content="Dynamic Simscape model of a 20 t excavator: load-sensing control, a counterbalance safety valve, soil forces and boom FEA.">
+<meta property="og:title" content="Excavator hydraulics · Ahmed Imtiaz">
+<meta property="og:description" content="Dynamic Simscape model of a 20 t excavator: load-sensing control, a counterbalance safety valve, soil forces and boom FEA.">
+<meta name="theme-color" content="#333F50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+</div></header>
+<section class="slate"><div class="wrap phead">
+<a class="back" href="../#work">← All projects</a>
+<div class="row"><h1>Making a 20-tonne excavator's hydraulics efficient and safe</h1><div class="meta"><p><b>Mobile hydraulics course project</b><br>University of Southern Denmark, 2026</p><p>Group project</p><p>20 t class crawler excavator</p></div></div>
+</div></section>
+<main class="wrap" style="padding-top:40px">
+
+<section class="sim" aria-label="Excavator simulation videos and results">
+<div class="stage">
+<div class="seg" id="vid" style="max-width:420px"><button aria-pressed="true" data-v="dig">Dig cycle</button><button aria-pressed="false" data-v="burst">Hose burst test</button></div>
+<div style="border-radius:12px;overflow:hidden;background:#fff">
+<video id="v" src="../assets/video/excavator-dig-cycle.mp4" poster="../assets/img/excavator-dig.jpg" muted loop playsinline autoplay controls preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:contain" aria-label="Simscape simulation video"></video>
+</div>
+<p class="note" id="vcap">Simscape Multibody and Fluids model of the full digging cycle with load-sensing hydraulics and soil cutting force, replayed in 2D.</p>
+</div>
+<div class="ctl">
+<div><p class="simtitle" style="margin-bottom:8px">Pump system</p><div class="seg" id="pump"><button aria-pressed="false" data-v="fixed">Fixed pump</button><button aria-pressed="true" data-v="ls">Load sensing</button></div></div>
+<div><p class="simtitle" style="margin-bottom:6px">Pump energy per dig cycle</p><div style="height:14px;background:#283241;border-radius:7px;overflow:hidden"><i id="be" style="display:block;height:100%;background:#F3F5F8;transition:width .4s"></i></div><p id="re" style="font-family:'Inter Tight',sans-serif;font-size:26px;margin-top:6px"></p></div>
+<div><p class="simtitle" style="margin-bottom:6px">Mean pump pressure</p><div style="height:14px;background:#283241;border-radius:7px;overflow:hidden"><i id="bp" style="display:block;height:100%;background:#B7C1CF;transition:width .4s"></i></div><p id="rp" style="font-family:'Inter Tight',sans-serif;font-size:26px;margin-top:6px"></p></div>
+<div><p class="simtitle" style="margin-bottom:8px">Boom hose bursts while holding the load</p><div class="seg" id="cbv"><button aria-pressed="false" data-v="0">No valve</button><button aria-pressed="true" data-v="1">Counterbalance valve</button></div></div>
+<div class="read"><span>Boom drop</span><b id="rd"></b></div>
+<p class="note">All values from the simulation results: fixed-displacement pump with 320 bar relief vs a load-sensing pump (20 bar margin, 300 bar cut-off), and a 250 bar counterbalance valve with a 4:1 pilot ratio.</p>
+</div>
+</section>
+<section class="kpis"><div class="kpi"><b>−85 %</b><span>pump energy over a digging cycle with load sensing</span></div><div class="kpi"><b>308 → 2 mm</b><span>boom drop after a hose burst, with the safety valve</span></div><div class="kpi"><b>Passed</b><span>boom strength check, beam model and FEA in agreement</span></div></section>
+<section class="cols"><div><h2>The problem</h2><p>A conventional excavator pump works against high pressure all the time and turns much of its energy into heat. A burst hose can let the boom fall. Both problems can be solved in simulation before anything is built.</p></div><div><h2>What I did</h2><ul><li>Turned the machine's CAD model into a dynamic multibody and hydraulic simulation, and sized the hydraulic components</li><li>Replaced the conventional pump with load-sensing control that supplies only the pressure the work needs</li><li>Added realistic soil resistance at the bucket for a true digging cycle</li><li>Designed a load-holding valve and tested it in a simulated hose failure</li><li>Took the worst-case load from the hydraulics and checked the boom with a beam model and a 3D FEA</li></ul></div><div><h2>The outcome</h2><p>Load sensing cut the pump's energy use dramatically over a full digging cycle. The safety valve held the boom almost perfectly still after a hose burst and made lowering smoother. The boom passed its strength check, with the simple and the detailed structural models agreeing closely.</p></div><div><h2>Tools</h2><div class="chips"><span>MATLAB R2025b</span><span>Simulink</span><span>Simscape Multibody</span><span>Simscape Fluids</span><span>SolidWorks</span><span>ANSYS Mechanical</span><span>Python</span></div></div></section>
+
+<section style="padding-top:72px">
+<div class="sh"><h2>Checking the boom</h2><p>Beam model first, then a detailed 3D FEA.</p></div>
+<div class="card" style="background:#fff"><img src="../assets/img/excavator-boom-beam-model.png" alt="Boom beam model with the worst-case load case: arm cylinder at 320 bar, boom cylinder 233 kN, arm cylinder 458 kN, arm pin 506 kN" loading="lazy" style="width:100%"></div>
+<div class="cols" style="margin-top:32px">
+<div><p>I took the worst case straight from the hydraulic model, with the arm cylinder pushing at its relief setting. A quick beam model of the boom's box section came first, then a detailed 3D FEA in ANSYS to verify it.</p></div>
+<div><p>The two models agree closely on both deflection and stress in the main plates. The highest stress sits at the tip pin hole and stays below the yield strength of the steel, so the boom carries the worst-case load with margin.</p></div>
+</div>
+</section>
+<nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="heat-exchanger-bond-graph.html" style="text-align:right"><span>Next project</span>Heat exchanger bond graph →</a></nav>
+</main>
+<footer class="slate" id="contact"><div class="wrap foot">
+<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
+<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+</div></footer>
+<script src="../assets/js/chart.js"></script>
+<script>
+
+{
+const $=i=>document.getElementById(i);
+const V={dig:['../assets/video/excavator-dig-cycle.mp4','../assets/img/excavator-dig.jpg','Simscape Multibody and Fluids model of the full digging cycle with load-sensing hydraulics and soil cutting force, replayed in 2D.'],
+ burst:['../assets/video/excavator-hose-burst.mp4','../assets/img/excavator-burst.jpg','The boom supply hose bursts at t = 1 s with all control valves closed. Left: no counterbalance valve. Right: with the valve I designed.']};
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);});}
+seg('vid',k=>{const v=$('v');v.src=V[k][0];v.poster=V[k][1];$('vcap').textContent=V[k][2];v.play().catch(()=>{});});
+function pump(k){const e=k==='ls'?457:2981,p=k==='ls'?101:297;$('be').style.width=(e/2981*100)+'%';$('bp').style.width=(p/320*100)+'%';$('re').textContent=fmt(e)+' kJ'+(k==='ls'?'  (−85 %)':'');$('rp').textContent=p+' bar';}
+function cbv(k){$('rd').textContent=k==='1'?'2 mm':'308 mm';}
+seg('pump',pump);seg('cbv',cbv);pump('ls');cbv('1');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=$('v');v.removeAttribute('autoplay');v.pause();}
+}
+
+</script>
+</body>
+</html>

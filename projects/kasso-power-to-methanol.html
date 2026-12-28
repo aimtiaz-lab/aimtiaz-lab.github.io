@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kassø Power-to-Methanol plant · Ahmed Imtiaz</title>
+<meta name="description" content="Hourly optimisation and techno-economic analysis of the Kassø e-methanol plant: 302 MW solar, 52 MW PEM electrolysers, 32,000 t methanol a year.">
+<meta property="og:title" content="Kassø Power-to-Methanol plant · Ahmed Imtiaz">
+<meta property="og:description" content="Hourly optimisation and techno-economic analysis of the Kassø e-methanol plant: 302 MW solar, 52 MW PEM electrolysers, 32,000 t methanol a year.">
+<meta name="theme-color" content="#333F50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+</div></header>
+<section class="slate"><div class="wrap phead">
+<a class="back" href="../#work">← All projects</a>
+<div class="row"><h1>Running a solar Power-to-Methanol plant hour by hour</h1><div class="meta"><p><b>Power-to-X course project</b><br>University of Southern Denmark, 2026</p><p>Group of 4 · I led the modelling and analysis</p><p>Case: Kassø, southern Denmark</p></div></div>
+</div></section>
+<main class="wrap" style="padding-top:40px">
+
+<section class="sim" aria-label="Replay of the Kassø electrolyser following electricity prices">
+<div class="stage">
+<p class="simtitle" id="kt">Loading a year of hourly data…</p>
+<svg id="pw" class="chart" style="height:280px" role="img" aria-label="Solar output and electrolyser load for the chosen day"></svg>
+<div class="legend"><span><i style="border-top:10px solid #4A5870;width:14px"></i>Solar park output</span><span><i style="border-top-width:3px"></i>Electrolyser load</span></div>
+<svg id="pr" class="chart" style="height:170px" role="img" aria-label="Electricity price for the chosen day with the run threshold"></svg>
+</div>
+<div class="ctl">
+<label for="day">Day of 2025 <output id="dayo"></output></label>
+<input id="day" type="range" min="1" max="365" value="150">
+<label for="thr">Run at full load below <output id="thro"></output></label>
+<input id="thr" type="range" min="200" max="1400" step="10" value="570">
+<div class="reads">
+<div class="read"><span>This day: grid price paid</span><b id="r1"></b></div>
+<div class="read"><span>vs day average</span><b id="r2"></b></div>
+<div class="read"><span>Whole year: load factor</span><b id="r3"></b></div>
+<div class="read"><span>Whole year: power bought below average</span><b id="r4"></b></div>
+</div>
+<p class="note">A simple rule replays the plant on real hourly data: full load (52 MW) when power is cheaper than the threshold, otherwise follow the solar output, never below the 11 MW minimum. Prices: DK1 day-ahead 2025 (Energi Data Service). Solar: the 302 MW park profile from the project inputs. The project itself solved the whole year at once with linear optimisation in Pyomo and Gurobi.</p>
+</div>
+</section>
+<section class="kpis"><div class="kpi"><b>+280 MDKK</b><span>net present value over the plant's lifetime</span></div><div class="kpi"><b>15 %</b><span>cheaper grid power, by running in low-price hours</span></div><div class="kpi"><b>5.2 %</b><span>internal rate of return</span></div></section>
+<section class="cols"><div><h2>The problem</h2><p>Kassø, in southern Denmark, turns solar power, grid electricity and biogenic CO₂ into e-methanol for shipping. The plant must deliver methanol steadily, while solar output and power prices change every hour. How should it run, and does it pay?</p></div><div><h2>What I did</h2><ul><li>Built a full-year, hour-by-hour optimisation model of the plant that respects its technical limits and production window</li><li>Turned the optimal operation into economics: cost of methanol, net present value, return and payback</li><li>Stress-tested the result with sensitivity analysis, crisis-year electricity prices and different storage designs</li><li>Assessed extra income from helping balance the grid through reserve markets</li></ul></div><div><h2>The outcome</h2><p>The plant is profitable, but only narrowly, and grid electricity is its largest cost. Its real strength is flexibility: the electrolyser moves production into cheap, sunny hours. I recommended long-term methanol contracts, continued sale of surplus power and heat, and sizing the electrolyser for flexibility rather than maximum output.</p></div><div><h2>Tools</h2><div class="chips"><span>Python</span><span>Pyomo</span><span>Gurobi</span><span>Linear optimisation</span><span>Techno-economics</span><span>Reserve markets</span></div></div></section>
+
+<nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="greenlab-energy-park.html" style="text-align:right"><span>Next project</span>GreenLab Skive energy park →</a></nav>
+</main>
+<footer class="slate" id="contact"><div class="wrap foot">
+<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
+<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+</div></footer>
+<script src="../assets/js/chart.js"></script>
+<script>
+
+{
+const $=i=>document.getElementById(i);
+const MAX=52, MIN=11;
+let D=null;
+function load(p,pv,thr){const P=p<thr?MAX:Math.min(MAX,Math.max(MIN,pv));return P;}
+function year(thr){let e=0,cost=0,buy=0,ps=0;for(let i=0;i<8760;i++){const P=load(D.price_dkk[i],D.pv_mw[i],thr);e+=P;const g=Math.max(0,P-D.pv_mw[i]);buy+=g;cost+=g*D.price_dkk[i];ps+=D.price_dkk[i];}
+ return{cf:e/(MAX*8760),paid:cost/buy,avg:ps/8760};}
+let yr=null,lastThr=null;
+function draw(){
+  if(!D)return;
+  const d=+$('day').value, thr=+$('thr').value, s=(d-1)*24, hrs=[...Array(24).keys()];
+  const pv=hrs.map(h=>D.pv_mw[s+h]), pr=hrs.map(h=>D.price_dkk[s+h]), P=hrs.map(h=>load(pr[h],pv[h],thr));
+  const date=new Date(2025,0,d); $('dayo').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); $('thro').textContent=fmt(thr)+' DKK/MWh';
+  $('kt').textContent='Electrolyser dispatch on '+date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' 2025';
+  const ymax=Math.max(60,Math.max(...pv)*1.1);
+  lineChart($('pw'),{x:hrs,series:[{y:pv,stroke:'none',area:true,fill:'#4A5870'},{y:P,width:3}],xmin:0,xmax:23,ymin:0,ymax,xticks:[0,6,12,18,23],xfmt:v=>String(v).padStart(2,'0')+':00',ylabel:'MW'});
+  lineChart($('pr'),{x:hrs,series:[{y:pr,stroke:'#B7C1CF',width:2}],xmin:0,xmax:23,ymin:Math.min(0,Math.min(...pr)),ymax:Math.max(thr,Math.max(...pr))*1.1,yticks:3,hline:[{y:thr,label:'threshold'}],xticks:[0,6,12,18,23],xfmt:v=>String(v).padStart(2,'0')+':00',ylabel:'DKK/MWh'});
+  let c=0,b=0;hrs.forEach(h=>{const g=Math.max(0,P[h]-pv[h]);b+=g;c+=g*pr[h];});const avg=pr.reduce((a,v)=>a+v,0)/24;
+  $('r1').textContent=b>0?fmt(c/b)+' DKK':'none bought'; {const d=(1-c/b/avg)*100;$('r2').textContent=b>0?(Math.abs(d)<0.5?'same':(d>0?'−':'+')+fmt(Math.abs(d))+' %'):'solar only';}
+  if(thr!==lastThr){yr=year(thr);lastThr=thr;}
+  $('r3').textContent=fmt(yr.cf*100)+' %'; $('r4').textContent=fmt((1-yr.paid/yr.avg)*100)+' %';
+}
+fetch('../data/kasso.json').then(r=>r.json()).then(j=>{D=j;draw();onResize($('pw'),draw);}).catch(()=>{$('kt').textContent='The data file could not be loaded.';});
+$('day').addEventListener('input',draw);$('thr').addEventListener('input',draw);
+}
+
+</script>
+</body>
+</html>

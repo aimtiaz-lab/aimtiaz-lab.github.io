@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat pump digital twin · Ahmed Imtiaz</title>
+<meta name="description" content="LSTM digital twin forecasting a district-heating heat pump COP from weather, turned into a 24-hour Nord Pool day-ahead purchase plan.">
+<meta property="og:title" content="Heat pump digital twin · Ahmed Imtiaz">
+<meta property="og:description" content="LSTM digital twin forecasting a district-heating heat pump COP from weather, turned into a 24-hour Nord Pool day-ahead purchase plan.">
+<meta name="theme-color" content="#333F50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+</div></header>
+<section class="slate"><div class="wrap phead">
+<a class="back" href="../#work">← All projects</a>
+<div class="row"><h1>LSTM digital twinning of district heating heat pumps for day-ahead Nord Pool optimization</h1><div class="meta"><p><b>Individual project</b><br>University of Southern Denmark, 2025</p><p>Case: Sønderborg district heating</p></div></div>
+</div></section>
+<main class="wrap" style="padding-top:40px">
+
+<section class="sim" aria-label="Interactive pipeline of the heat pump digital twin">
+<div class="stage" style="overflow-x:auto">
+<p class="simtitle">The pipeline: click a step</p>
+<svg id="flow" viewBox="0 0 960 560" style="width:100%;min-width:640px;height:auto" role="img" aria-label="Pipeline from weather data through physics features, time encoding, split and scaling, sliding window and LSTM to the COP forecast, electricity need and day-ahead bid, with the forecast fed back 24 times">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7C1CF"/></marker>
+<path id="w1" d="M262 90H366"/><path id="w2" d="M592 90H696"/><path id="w3" d="M810 142V226"/><path id="w4" d="M698 280H594"/><path id="w5" d="M368 280H264"/><path id="w6" d="M150 332V416"/><path id="w7" d="M262 470H366"/><path id="w8" d="M592 470H696"/><path id="w9" d="M262 440C330 392 420 392 474 334"/></defs>
+<g id="wires"></g><g id="nodes"></g>
+<text x="500" y="384" fill="#B7C1CF" font-family="Inter, Arial, sans-serif" font-size="13">prediction fed back · ×24</text>
+</svg>
+</div>
+<div class="ctl">
+<p class="simtitle" id="pk"></p>
+<h2 id="pt" style="font-size:26px"></h2>
+<div id="pb" style="color:#B7C1CF;display:flex;flex-direction:column;gap:12px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill ghost" id="prev" aria-label="Previous step">←</button><button class="pill ghost" id="next" aria-label="Next step">→</button><button class="pill" id="tour">Play tour</button></div>
+</div>
+</section>
+
+<section class="sim" style="margin-top:24px" aria-label="Physics of the heat pump and the 24 hour forecast loop">
+<div class="stage">
+<p class="simtitle" id="lt">Tomorrow's purchase plan, built one hour at a time</p>
+<div id="strip" style="display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:2px" aria-hidden="true"></div>
+<div class="legend"><span><b style="display:inline-block;width:12px;height:12px;background:#B7C1CF;border-radius:3px;margin-right:6px;vertical-align:-1px"></b>24-hour input window</span><span><b style="display:inline-block;width:12px;height:12px;background:#F3F5F8;border-radius:3px;margin-right:6px;vertical-align:-1px"></b>Forecast hours</span></div>
+<div id="bars" style="display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:200px;border-bottom:1px solid #4A5870" role="img" aria-label="Electricity to buy for each hour of tomorrow"></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#B7C1CF"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+<p id="lst" style="font-family:'Inter Tight',sans-serif;font-size:20px" aria-live="polite"></p>
+<div style="display:flex;gap:8px"><button class="pill" id="run">Run the 24-hour loop</button><button class="pill ghost" id="reset">Reset</button></div>
+</div>
+<div class="ctl">
+<label for="ta">Outdoor temperature <output id="tao"></output></label>
+<input id="ta" type="range" min="-10" max="25" step="0.5" value="2">
+<label for="hr">Hour of day <output id="hro"></output></label>
+<input id="hr" type="range" min="0" max="23" step="1" value="18">
+<div class="reads">
+<div class="read"><span>Supply temperature</span><b id="gs"></b></div>
+<div class="read"><span>Source temperature</span><b id="gsr"></b></div>
+<div class="read"><span>COP</span><b id="gc"></b></div>
+<div class="read"><span>Power for 1 MW heat</span><b id="ge"></b></div>
+</div>
+<p class="note">The physics behind the training data: supply = 85 − (T out + 5) × 1.5, kept between 55 and 90 °C; waste-heat source near 35 °C with a daily swing; COP = 0.45 × Carnot. The loop demo uses these formulas for a sample spring day; the real tool uses the trained LSTM.</p>
+</div>
+</section>
+<section class="kpis"><div class="kpi"><b>0.00072</b><span>test error (scaled MSE) on an unseen spring period</span></div><div class="kpi"><b>24 h</b><span>day-ahead purchase plan, hour by hour</span></div><div class="kpi"><b>Real weather</b><span>for Sønderborg as the starting point</span></div></section>
+<section class="cols"><div><h2>The problem</h2><p>District-heating operators buy electricity for their heat pumps a day in advance. How much they need depends on the heat pump's efficiency, which changes with the weather and with the slow thermal behaviour of the water network.</p></div><div><h2>What I did</h2><ul><li>Built a training dataset from real local weather, with efficiency kept within thermodynamic limits</li><li>Encoded time of day and season so the model understands daily and yearly cycles</li><li>Trained a recurrent neural network (LSTM) that remembers the last day of conditions</li><li>Connected it to a forecasting loop that writes tomorrow's hour-by-hour electricity purchase plan</li></ul></div><div><h2>Honest scope</h2><p>The weather is real. Grid temperatures, flows and efficiency are generated from physical formulas, not measured plant data. The next step is to retrain the model on measurements from a real heat pump.</p></div><div><h2>Tools</h2><div class="chips"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>Open-Meteo API</span><span>Nord Pool day-ahead</span></div></div></section>
+
+<nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="excavator-hydraulics.html" style="text-align:right"><span>Next project</span>Excavator hydraulics →</a></nav>
+</main>
+<footer class="slate" id="contact"><div class="wrap foot">
+<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
+<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+</div></footer>
+<script src="../assets/js/chart.js"></script>
+<script>
+
+{
+const S=[
+{k:'Data',t:'Weather data',x:40,y:40,s:'Open-Meteo API',b:'<p>Hourly outdoor temperature for Sønderborg, 1 January 2025 to 1 May 2026: 11,664 continuous hours of real weather.</p>'},
+{k:'Features',t:'Physics features',x:370,y:40,s:'T, flow, COP',b:'<p>From the weather I derived supply temperature, a waste-heat source near 35 °C and a mass flow with morning and evening peaks.</p><p>The target COP is 0.45 × the Carnot limit, so the network can never learn an impossible efficiency.</p>'},
+{k:'Features',t:'Time encoding',x:700,y:40,s:'sin / cos',b:'<p>Hours and days are mapped onto a circle with sine and cosine, so 23:00 sits next to midnight instead of 23 steps away.</p>'},
+{k:'Preparation',t:'Split & scaling',x:700,y:230,s:'70 / 15 / 15',b:'<p>Chronological split with no shuffling, and the scaler fitted on the training year only, so the model never peeks at the future.</p>'},
+{k:'Preparation',t:'Sliding window',x:370,y:230,s:'[N, 24, 9]',b:'<p>Overlapping 24-hour blocks of 9 features. The target is the COP of the next hour.</p>'},
+{k:'Model',t:'LSTM network',x:40,y:230,s:'2 × 64 units',b:'<p>Two LSTM layers with 64 units and a linear output, trained with Adam on MSE loss. Early stopping halted training at epoch 66.</p>'},
+{k:'Result',t:'COP forecast',x:40,y:420,s:'next hour',b:'<p>Test MSE of 0.00072 (scaled) on the unseen spring 2026 period. The forecast follows the daily peaks and smooths out noise, showing it learned the network\'s thermal inertia.</p>'},
+{k:'Physics',t:'Electricity',x:370,y:420,s:'P = Q ÷ COP',b:'<p>Power need is heat demand divided by COP. A small COP drop on a freezing night costs far more electricity than the same drop in summer.</p>'},
+{k:'Business',t:'Day-ahead bid',x:700,y:420,s:'24 h CSV',b:'<p>The forecast is fed back into itself 24 times and written to a CSV of kW to buy for each hour of tomorrow on the Nord Pool day-ahead market.</p>'}];
+const $=i=>document.getElementById(i);
+$('wires').innerHTML=['w1','w2','w3','w4','w5','w6','w7','w8'].map((w,i)=>`<use href="#${w}" fill="none" stroke="#6B7A93" stroke-width="2" marker-end="url(#ar)"/><circle r="5" fill="#F3F5F8" class="pulse"><animateMotion dur="1.8s" begin="${i*0.22}s" repeatCount="indefinite"><mpath href="#${w}"/></animateMotion></circle>`).join('')+'<use href="#w9" fill="none" stroke="#B7C1CF" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ar)"/>';
+$('nodes').innerHTML=S.map((n,i)=>`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${n.t}" style="cursor:pointer"><rect x="${n.x}" y="${n.y}" width="220" height="100" rx="14" fill="#283241" stroke="#4A5870" stroke-width="2"/><text x="${n.x+18}" y="${n.y+34}" font-family="Inter, Arial, sans-serif" font-size="13" fill="#B7C1CF">${n.k}</text><text x="${n.x+18}" y="${n.y+62}" font-family="Inter Tight, Inter, Arial, sans-serif" font-size="20" fill="#F3F5F8">${n.t}</text><text x="${n.x+18}" y="${n.y+84}" font-family="Inter, Arial, sans-serif" font-size="13" fill="#B7C1CF">${n.s}</text></g>`).join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.pulse').forEach(p=>p.remove());
+let cur=0,timer=null;
+function show(i){cur=(i+S.length)%S.length;const n=S[cur];document.querySelectorAll('.node').forEach(g=>{const on=+g.dataset.i===cur;const r=g.querySelector('rect');r.setAttribute('fill',on?'#F3F5F8':'#283241');r.setAttribute('stroke',on?'#F3F5F8':'#4A5870');g.querySelectorAll('text').forEach((t,k)=>t.setAttribute('fill',on?'#283241':(k===1?'#F3F5F8':'#B7C1CF')));});
+ $('pk').textContent=n.k+' · step '+(cur+1)+' of '+S.length;$('pt').textContent=n.t;$('pb').innerHTML=n.b;}
+function stop(){clearInterval(timer);timer=null;$('tour').textContent='Play tour';}
+$('nodes').addEventListener('click',e=>{const g=e.target.closest('.node');if(g){stop();show(+g.dataset.i);}});
+$('nodes').addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();show(+g.dataset.i);}});
+$('prev').onclick=()=>{stop();show(cur-1);};$('next').onclick=()=>{stop();show(cur+1);};
+$('tour').onclick=()=>{if(timer){stop();return;}$('tour').textContent='Pause tour';show(cur+1);timer=setInterval(()=>show(cur+1),3500);};
+show(0);
+const K=273.15;
+function phys(ta,h){const sup=Math.min(90,Math.max(55,85-(ta+5)*1.5)),src=35+2*Math.sin(h*2*Math.PI/24);const cop=0.45*(sup+K)/(sup-src);return{sup,src,cop,p:1000/cop};}
+function lab(){const ta=+$('ta').value,h=+$('hr').value,r=phys(ta,h);$('tao').textContent=ta.toFixed(1)+' °C';$('hro').textContent=String(h).padStart(2,'0')+':00';$('gs').textContent=r.sup.toFixed(1)+' °C';$('gsr').textContent=r.src.toFixed(1)+' °C';$('gc').textContent=r.cop.toFixed(2);$('ge').textContent=fmt(r.p)+' kW';}
+$('ta').addEventListener('input',lab);$('hr').addEventListener('input',lab);lab();
+const day=[...Array(24).keys()].map(h=>phys(10-4*Math.cos(2*Math.PI*(h-3)/24),h).p),mx=Math.max(...day)*1.08;
+$('strip').innerHTML='<i style="height:22px;border-radius:3px"></i>'.repeat(48);$('bars').innerHTML='<div style="background:#4A5870;border-radius:4px 4px 0 0;height:3%"></div>'.repeat(24);
+let step=0,lt=null;
+function paint(){const c=$('strip').children,b=$('bars').children;for(let i=0;i<48;i++){c[i].style.background=(i>=24&&i<24+step)?'#F3F5F8':(i>=step&&i<step+24)?'#B7C1CF':'#4A5870';c[i].style.outline=(step<24&&i===24+step)?'2px solid #F3F5F8':'none';}
+ for(let i=0;i<24;i++){b[i].style.height=i<step?(day[i]/mx*100)+'%':'3%';b[i].style.background=i<step?'#F3F5F8':'#4A5870';}
+ $('lst').textContent=step===0?'Ready: 24 hours of history, nothing forecast yet.':step<24?'Hour '+String(step-1).padStart(2,'0')+':00 forecast: '+fmt(day[step-1])+' kW to buy':'Done: tomorrow needs '+fmt(day.reduce((a,v)=>a+v,0))+' kWh, planned hour by hour.';}
+function halt(){clearInterval(lt);lt=null;$('run').textContent='Run the 24-hour loop';}
+$('run').onclick=()=>{if(lt){halt();return;}if(step>=24)step=0;$('run').textContent='Pause';lt=setInterval(()=>{step++;paint();if(step>=24)halt();},matchMedia('(prefers-reduced-motion: reduce)').matches?50:420);};
+$('reset').onclick=()=>{halt();step=0;paint();};paint();
+}
+
+</script>
+</body>
+</html>

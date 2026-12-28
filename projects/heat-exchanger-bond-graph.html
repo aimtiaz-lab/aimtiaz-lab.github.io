@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat exchanger bond graph · Ahmed Imtiaz</title>
+<meta name="description" content="Segmented bond-graph model of a counter-flow sea water / fresh water heat exchanger in 20-sim, validated against epsilon-NTU theory.">
+<meta property="og:title" content="Heat exchanger bond graph · Ahmed Imtiaz">
+<meta property="og:description" content="Segmented bond-graph model of a counter-flow sea water / fresh water heat exchanger in 20-sim, validated against epsilon-NTU theory.">
+<meta name="theme-color" content="#333F50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+</div></header>
+<section class="slate"><div class="wrap phead">
+<a class="back" href="../#work">← All projects</a>
+<div class="row"><h1>A bond-graph model of a sea water heat exchanger, verified against theory</h1><div class="meta"><p><b>Modelling &amp; Simulation of Dynamics course</b><br>University of Southern Denmark, 2025</p><p>Final assignment · 20-sim</p></div></div>
+</div></section>
+<main class="wrap" style="padding-top:40px">
+
+<section class="sim" aria-label="Live bond-graph heat exchanger model">
+<div class="stage">
+<p class="simtitle">Temperature along the 5 m counter-flow exchanger, steady state</p>
+<svg id="pf" class="chart" style="height:260px" role="img" aria-label="Fresh water and sea water temperature in each of the five segments"></svg>
+<div class="legend"><span><i style="border-top-width:3px"></i>Fresh water, flowing left to right</span><span><i style="border-top-color:#B7C1CF;border-top-style:dashed"></i>Sea water, flowing right to left</span></div>
+<svg id="tr" class="chart" style="height:180px" role="img" aria-label="Outlet temperatures over time after start-up"></svg>
+</div>
+<div class="ctl">
+<label for="m">Sea water flow <output id="mo"></output></label>
+<input id="m" type="range" min="-1" max="1" step="0.05" value="0">
+<label for="tf">Fresh water inlet <output id="tfo"></output></label>
+<input id="tf" type="range" min="40" max="95" step="1" value="90">
+<button class="pill ghost" id="go">Replay start-up</button>
+<div class="reads">
+<div class="read"><span>Fresh water out</span><b id="r1"></b></div>
+<div class="read"><span>Sea water out</span><b id="r2"></b></div>
+<div class="read"><span>Heat transferred</span><b id="r3"></b></div>
+<div class="read"><span>ε-NTU hand check</span><b id="r4"></b></div>
+</div>
+<p class="note">The corrected 20-sim model, running in your browser: five 1 m segments, thermal capacitance per segment, wall resistance with convection on both sides plus conduction through the aluminium (0.0433 K/W per metre), and one-way (upwind) heat transport with the flow. Sea water enters at 5 °C; nominal flow is 0.1 m/s on both sides.</p>
+</div>
+</section>
+<section class="kpis"><div class="kpi"><b>4.75 kW</b><span>heat transferred at nominal flow</span></div><div class="kpi"><b>Balanced</b><span>heat lost by fresh water equals heat gained by sea water</span></div><div class="kpi"><b>Validated</b><span>against ε-NTU theory across the whole flow range</span></div></section>
+<section class="cols"><div><h2>The problem</h2><p>Sea water cools fresh water through an aluminium pipe. The task was to model this heat exchanger as a bond graph, choose physically correct heat-transfer parameters, and find its capacity across a wide range of coolant flows.</p></div><div><h2>What I did</h2><ul><li>Divided the exchanger into segments, each with its own thermal storage and resistances</li><li>Calculated convection on both fluid sides and conduction through the wall</li><li>Modelled heat transport so that energy only moves with the flow</li><li>Traced an unphysical result to a reversed bond, corrected it, and validated the model against energy balance and ε-NTU theory</li></ul></div><div><h2>The outcome</h2><p>The final model respects the physics: temperatures stay between the two inlets, heat lost equals heat gained, and capacity follows textbook theory. The lesson: test every simulation against a hand calculation before trusting the plot.</p></div><div><h2>Tools</h2><div class="chips"><span>20-sim</span><span>Bond graphs</span><span>Heat transfer</span><span>ε-NTU method</span><span>Python (verification)</span></div></div></section>
+
+<nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="reversible-electrolyser.html" style="text-align:right"><span>Next project</span>Reversible electrolysis at Kassø →</a></nav>
+</main>
+<footer class="slate" id="contact"><div class="wrap foot">
+<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
+<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+</div></footer>
+<script src="../assets/js/chart.js"></script>
+<script>
+
+{
+const $=i=>document.getElementById(i);
+const CF=1590.2,CS=1104,mF=159.2,mS0=110.5,RW=0.04326,TS=5;
+function build(mult,Tf){const n=10,G=[...Array(n)].map(()=>Array(n).fill(0)),b=Array(n).fill(0),mS=mS0*mult,g=1/RW;
+ for(let i=0;i<5;i++){G[i][i]+=mF;if(i===0)b[i]+=mF*Tf;else G[i][i-1]-=mF;}
+ for(let i=9;i>=5;i--){G[i][i]+=mS;if(i===9)b[i]+=mS*TS;else G[i][i+1]-=mS;}
+ for(let i=0;i<5;i++){G[i][i]+=g;G[i+5][i+5]+=g;G[i][i+5]-=g;G[i+5][i]-=g;}
+ return{G,b,C:[CF,CF,CF,CF,CF,CS,CS,CS,CS,CS],mS};}
+function solve(G,b){const n=b.length,A=G.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k];}}return A.map((r,i)=>r[n]/r[i]);}
+function entu(mult,Tf){const CSr=mS0*mult,Cmin=Math.min(mF,CSr),Cmax=Math.max(mF,CSr),Cr=Cmin/Cmax,N=5/RW/Cmin;const e=Math.abs(1-Cr)<1e-9?N/(1+N):(1-Math.exp(-N*(1-Cr)))/(1-Cr*Math.exp(-N*(1-Cr)));return e*Cmin*(Tf-TS);}
+let anim=null;
+function draw(){
+  const mult=10**(+$('m').value),Tf=+$('tf').value;$('mo').textContent=fmt(mult,mult<1?2:1)+' × nominal';$('tfo').textContent=Tf+' °C';
+  const M=build(mult,Tf),T=solve(M.G,M.b),fw=T.slice(0,5),sw=T.slice(5,10),Q=mF*(Tf-fw[4]);
+  $('r1').textContent=fw[4].toFixed(1)+' °C';$('r2').textContent=sw[0].toFixed(1)+' °C';$('r3').textContent=fmt(Q/1000,2)+' kW';$('r4').textContent=fmt(entu(mult,Tf)/1000,2)+' kW';
+  const xs=[0,0.5,1.5,2.5,3.5,4.5,5];
+  lineChart($('pf'),{x:xs,series:[{y:[Tf,...fw,null],width:3},{y:[null,...sw,TS],stroke:'#B7C1CF',dash:'7 6',width:2.5}],xmin:0,xmax:5,ymin:0,ymax:100,xticks:[0,1,2,3,4,5],xfmt:v=>v+' m',xlabel:'position along the exchanger',ylabel:'°C'});
+  return M;
+}
+function startup(){
+  cancelAnimationFrame(anim);const M=draw(),Tf=+$('tf').value;let T=[...Array(5).fill(Tf),...Array(5).fill(TS)];const dt=0.05,tEnd=300,hist={t:[],f:[],s:[]};let t=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stepFrame(){const steps=reduce?6000:100;for(let k=0;k<steps&&t<=tEnd;k++){const d=M.b.map((bi,i)=>bi-M.G[i].reduce((a,g,j)=>a+g*T[j],0));T=T.map((v,i)=>v+dt*d[i]/M.C[i]);t+=dt;if(Math.round(t/dt)%40===0){hist.t.push(t);hist.f.push(T[4]);hist.s.push(T[5]);}}
+   lineChart($('tr'),{x:hist.t.length?hist.t:[0],series:[{y:hist.f.length?hist.f:[Tf],width:2.5},{y:hist.s.length?hist.s:[TS],stroke:'#B7C1CF',dash:'7 6',width:2.5}],xmin:0,xmax:tEnd,ymin:0,ymax:100,yticks:2,xticks:[0,60,120,180,240,300],xfmt:v=>v+' s',ylabel:'outlet °C'});
+   if(t<=tEnd)anim=requestAnimationFrame(stepFrame);}
+  stepFrame();
+}
+$('m').addEventListener('input',()=>{draw();});$('tf').addEventListener('input',()=>{draw();});$('go').addEventListener('click',startup);
+onResize($('pf'),draw);startup();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversible electrolysis at Kassø · Ahmed Imtiaz</title>
+<meta name="description" content="Techno-economic study of a reversible electrolyser at a solar Power-to-Methanol plant: cell model, hourly PyPSA optimisation, economics and flexibility.">
+<meta property="og:title" content="Reversible electrolysis at Kassø · Ahmed Imtiaz">
+<meta property="og:description" content="Techno-economic study of a reversible electrolyser at a solar Power-to-Methanol plant: cell model, hourly PyPSA optimisation, economics and flexibility.">
+<meta name="theme-color" content="#333F50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>Ahmed Imtiaz</a>
+<nav class="nav"><a href="../#work" aria-current="page">Projects</a><a href="../#experience" class="hide-s">Experience</a><a href="../#about" class="hide-s">About</a><a class="btn" href="../cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+</div></header>
+<section class="slate"><div class="wrap phead">
+<a class="back" href="../#work">← All projects</a>
+<div class="row"><h1>Techno-economic assessment of reversible electrolysis integration in the Kassø green methanol facility</h1><div class="meta"><p><b>In-company project</b><br>ShipTown A/S, Fredericia</p><p>MSc, University of Southern Denmark</p><p>Sep 2026 – Jan 2027</p></div></div>
+</div></section>
+<main class="wrap" style="padding-top:40px">
+
+<section class="sim" aria-label="Illustrative simulation of a reversible electrolyser over one day">
+<div class="stage">
+<p class="simtitle">One illustrative day at a solar methanol plant</p>
+<svg id="ch" class="chart" style="height:260px" role="img" aria-label="Electricity price over a day with the operating mode of the reversible cell"></svg>
+<div id="band" style="display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-left:52px;margin-right:16px" aria-hidden="true"></div>
+<svg id="st" class="chart" style="height:120px" role="img" aria-label="Hydrogen store level over the day"></svg>
+<div class="legend"><span><i></i>Electricity price</span><span><i style="border-top-color:#8D99AB;border-top-style:dashed"></i>Hydrogen in store</span><span><b style="display:inline-block;width:12px;height:12px;background:#F3F5F8;border-radius:3px;margin-right:6px;vertical-align:-1px"></b>Making hydrogen</span><span><b style="display:inline-block;width:12px;height:12px;background:repeating-linear-gradient(45deg,#B7C1CF 0 3px,#4A5870 3px 6px);border-radius:3px;margin-right:6px;vertical-align:-1px"></b>Making electricity</span><span><b style="display:inline-block;width:12px;height:12px;background:#4A5870;border-radius:3px;margin-right:6px;vertical-align:-1px"></b>Standby</span></div>
+</div>
+<div class="ctl">
+<div><p class="simtitle" style="margin-bottom:8px">Price swings</p><div class="seg" id="sw"><button aria-pressed="false" data-v="0.4">Small</button><button aria-pressed="true" data-v="1">Large</button></div></div>
+<div><p class="simtitle" style="margin-bottom:8px">Hydrogen store</p><div class="seg" id="sz"><button aria-pressed="true" data-v="0.5">Small</button><button aria-pressed="false" data-v="1">Large</button></div></div>
+<div class="read"><span>What the cell does today</span><b id="verdict" style="font-size:20px"></b></div>
+<p class="note">How to read it: the cell makes hydrogen in cheap hours and, when the store allows, turns hydrogen back into electricity in expensive hours. Bigger price swings and more storage give it more chances to earn.</p>
+<p class="note">Illustration only. The curves are made up to show the idea and contain no project data or company figures.</p>
+</div>
+</section>
+
+<section class="cols"><div><h2>The problem</h2><p>The Kassø plant already makes hydrogen with PEM electrolysers, but solar power and electricity prices change all the time while the methanol plant needs hydrogen every hour. ShipTown's reversible alkaline electrolyser can make hydrogen when power is cheap and switch to fuel-cell mode to produce electricity when it is needed. What value does it add next to the existing PEM electrolysers?</p></div><div><h2>What I did</h2><ul><li>Built an electrochemical model of the reversible alkaline cell in electrolysis and fuel-cell mode, checked against published data and calibrated to measurements</li><li>Modelled the whole plant in PyPSA: solar, grid, hydrogen storage and production for every hour of a year</li><li>Calculated the cost of hydrogen and methanol, net present value and break-even price</li><li>Tested which price, efficiency and lifetime the technology must reach, alone and in combination</li><li>Studied flexibility: electricity trading, grid services, batteries, storage and blackout operation</li></ul></div><div><h2>The outcome</h2><p>Clear targets for price, efficiency and lifetime, a ranking of which assumptions matter most, and what to test first. Every assumption is documented with its source, and key calculations are checked automatically.</p><p style="margin-top:14px">What I learned: a good energy model is not only about the right answer. It must show how sure we are, and what could change the answer.</p></div><div><h2>Tools</h2><div class="chips"><span>Python</span><span>PyPSA</span><span>pandas</span><span>HiGHS</span><span>Electrochemistry</span><span>Techno-economics</span><span>Electricity markets</span><span>Sensitivity analysis</span></div></div></section>
+
+<nav class="next" aria-label="Next project"><a href="../#work"><span>Back to</span>All projects</a><a href="kasso-power-to-methanol.html" style="text-align:right"><span>Next project</span>Kassø Power-to-Methanol →</a></nav>
+</main>
+<footer class="slate" id="contact"><div class="wrap foot">
+<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark.</p>
+<a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
+<div class="row"><span>© 2026 Ahmed Imtiaz</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="../cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+</div></footer>
+<script src="../assets/js/chart.js"></script>
+<script>
+
+{
+const ch=document.getElementById('ch'),st=document.getElementById('st'),band=document.getElementById('band'),verdict=document.getElementById('verdict');
+let swing=1,size=0.5;
+const shape=h=>0.55*Math.exp(-((h-8)**2)/6)+0.9*Math.exp(-((h-18.5)**2)/5)-0.55*Math.exp(-((h-13)**2)/8);
+function run(){
+  const hrs=[...Array(24).keys()];
+  const price=hrs.map(h=>1+swing*shape(h));
+  const sorted=[...price].sort((a,b)=>a-b), lo=sorted[7], hi=sorted[17];
+  const cap=size; let s=cap*0.5; const store=[], mode=[];
+  hrs.forEach(h=>{
+    let m='hold';
+    if(price[h]<=lo && s<cap){m='h2'; s=Math.min(cap,s+0.12);}
+    else if(price[h]>=hi && s>0.12){m='power'; s=Math.max(0,s-0.18);}
+    s=Math.max(0,s-0.02); store.push(s); mode.push(m);
+  });
+  lineChart(ch,{x:hrs,series:[{y:price,width:3}],xmin:0,xmax:23,ymin:0.2,ymax:2.2,yticks:4,yfmt:()=>'',xticks:[0,6,12,18,23],xfmt:v=>String(v).padStart(2,'0')+':00',ylabel:'price (illustrative)'});
+  lineChart(st,{x:hrs,series:[{y:store,stroke:'#B7C1CF',dash:'6 5',width:2.5,area:true,fill:'#3E4C61'}],xmin:0,xmax:23,ymin:0,ymax:1.05,yticks:2,yfmt:()=>'',xticks:[],ylabel:'H₂ store'});
+  band.innerHTML=mode.map(m=>`<i style="height:22px;border-radius:3px;background:${m==='h2'?'#F3F5F8':m==='power'?'repeating-linear-gradient(45deg,#B7C1CF 0 3px,#4A5870 3px 6px)':'#4A5870'}"></i>`).join('');
+  const p=mode.filter(m=>m==='power').length;
+  verdict.textContent = p>=5 ? 'Earns twice: cheap hydrogen and paid evening power' : p>=2 ? 'Some evening power, mostly hydrogen' : 'Mostly a normal electrolyser';
+}
+function seg(id,set){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(+b.dataset.v);run();});}
+seg('sw',v=>swing=v); seg('sz',v=>size=v);
+onResize(ch,run);
+}
+
+</script>
+</body>
+</html>
