@@ -6,35 +6,73 @@
 <title>Ahmed Imtiaz · Mechanical Engineer, Fluid Mechanics &amp; Energy</title>
 <meta name="description" content="Ahmed Imtiaz, mechanical engineer completing an MSc in Fluid Mechanics and Energy at SDU. Power-to-X, energy systems, hydraulics and heat transfer, with interactive project simulations.">
 <meta property="og:title" content="Ahmed Imtiaz · Mechanical Engineer">
-<meta property="og:description" content="Engineering an energy future where nothing is wasted and no one is left in the dark. Projects you can run in the browser.">
+<meta property="og:description" content="Mechanical engineer working toward clean, affordable energy for everyone, with nothing wasted. Power-to-X, sector coupling and energy-system design.">
 <meta property="og:image" content="https://aimtiaz-lab.github.io/assets/img/cover-greenlab.png">
 <meta name="theme-color" content="#333F50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
-.tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,72px);align-items:start}
-@media(max-width:900px){.tale{grid-template-columns:minmax(0,1fr)}}
-.tale .intro{position:sticky;top:96px}
-@media(max-width:900px){.tale .intro{position:static}}
-.tale .big{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
-.tale .intro p.mute{margin-top:20px;font-size:17px;max-width:460px}
-.sline{position:relative;padding-left:34px;display:grid;gap:44px}
-.sline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--line),var(--slate) 60%,var(--slate))}
-.step{position:relative}
-.step:before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
-.step.dark:before{background:var(--slate)}
-.step small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6E819A}
-.step h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2;margin:6px 0 10px}
-.step p{font-size:17px;line-height:1.7;color:var(--body);margin:0 0 12px;max-width:640px}
-.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-@media(max-width:700px){.lessons{grid-template-columns:minmax(0,1fr)}}
-.lessons div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
-.lessons b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;color:var(--ink);margin-bottom:6px;line-height:1.3}
-.lessons span{font-size:15px;color:var(--mute);line-height:1.55;display:block}
+.mhead{max-width:860px;margin-bottom:clamp(40px,5vw,64px)}
+.mbig{font-size:clamp(32px,4.4vw,58px);line-height:1.05;letter-spacing:-.035em}
+.mlede{margin-top:22px;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--body);max-width:760px}
+.mrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(32px,4vw,48px) 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.mrow{grid-template-columns:minmax(0,1fr);gap:14px}}
+.mlabel span{font:600 13px Inter,sans-serif;letter-spacing:.1em;color:#6E819A}
+.mlabel h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:8px 0 8px}
+.mlabel p{color:var(--mute);font-size:15.5px}
+.mbody>p{font-size:17px;line-height:1.75;color:var(--body);margin:0 0 16px;max-width:760px}
+.lessons4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:600px){.lessons4{grid-template-columns:minmax(0,1fr)}}
+.lessons4 div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--slate);border-radius:12px;padding:16px 18px}
+.lessons4 b,.couple b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;color:var(--ink);line-height:1.3;margin-bottom:4px}
+.lessons4 span,.couple span{display:block;font-size:15px;color:var(--mute);line-height:1.55}
+.facts2{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+.facts2 li{font-size:16.5px;line-height:1.7;color:var(--body);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.facts2 b{color:var(--ink)}
+.couple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:900px){.couple{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.couple{grid-template-columns:minmax(0,1fr)}}
+.couple div{background:var(--slate);border-radius:14px;padding:18px}
+.couple small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9FB4CE;margin-bottom:6px}
+.couple b{color:#fff}.couple span{color:var(--onmute)}
 .plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.plan li{position:relative;padding:14px 18px 14px 46px;background:var(--slate);color:var(--on);border-radius:14px;font-size:16px;line-height:1.5}
-.plan li:before{content:"→";position:absolute;left:18px;top:13px;color:#9FB4CE;font-weight:600}
+.plan li{position:relative;padding:16px 18px 16px 48px;background:var(--paper);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.6;color:var(--body)}
+.plan li:before{content:"→";position:absolute;left:20px;top:15px;color:var(--slate);font-weight:700}
+.plan b{color:var(--ink)}
+.game{position:relative;grid-template-columns:minmax(0,1fr) 320px}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}}
+.gl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gtop .seg{flex:1 1 320px;max-width:460px}
+.clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.clock span{font:600 30px "Inter Tight",sans-serif;color:#fff}
+.clock small{font-size:13px;color:var(--onmute)}
+.pricebar{background:var(--slate2);border-radius:14px;padding:12px 14px}
+.pbh{display:flex;justify-content:space-between;font-size:13px;color:var(--onmute);margin-bottom:6px}
+.pbh span:last-child{color:#fff;font-weight:600}
+#gprice{width:100%;height:90px;display:block}
+.pbx{display:flex;justify-content:space-between;font-size:12px;color:#8D99AB;margin-top:4px}
+.gr{display:flex;flex-direction:column;gap:16px}
+.tog{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--slate2);border-radius:12px;padding:14px;cursor:pointer}
+.tog input{width:20px;height:20px;margin:2px 0 0;accent-color:#fff;flex:none}
+.tog b{display:block;color:#fff;font-size:15px}
+.tog small{display:block;color:var(--onmute);font-size:13px;margin-top:2px}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap}.gbtns .pill{flex:1;justify-content:center}
+.h2bar{height:8px;border-radius:99px;background:var(--slate2);overflow:hidden;margin-top:-6px}
+.h2bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
+.glog{font-size:14px;line-height:1.55;color:var(--on);background:var(--slate3);border-radius:12px;padding:12px 14px;min-height:84px;margin:0}
+.rules summary{cursor:pointer;font-size:14px;color:var(--onmute);font-weight:600}
+.rules p{font-size:13.5px;color:var(--onmute);line-height:1.55;margin:8px 0 0}
+.gend{position:absolute;inset:0;background:rgba(40,50,65,.92);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:3}
+.gend[hidden]{display:none}
+.gendc{background:#fff;color:var(--body);border-radius:18px;padding:clamp(22px,3vw,34px);max-width:520px;width:100%;max-height:100%;overflow:auto}
+.gendc h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:16px}
+.gscore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.gscore div{background:var(--tint);border-radius:12px;padding:14px}
+.gscore span{display:block;font-size:13px;color:var(--mute)}
+.gscore b{font:600 26px "Inter Tight",sans-serif;color:var(--slate)}
+.gendl{margin:12px 0 18px;padding-left:18px;font-size:15px;line-height:1.55;display:grid;gap:6px}
 .creed{margin-top:clamp(56px,7vw,88px);padding:clamp(32px,5vw,56px);border-radius:24px;background:var(--slate);color:#fff;text-align:center}
 .creed p{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.12;letter-spacing:-.03em;margin:0}
 .creed span{display:block;margin-top:14px;color:var(--onmute);font-size:16px}
@@ -100,15 +138,15 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><i></i>Ahmed Imtiaz</a>
-<nav class="nav"><a href="#work">Projects</a><a href="#experience" class="hide-s">Experience</a><a href="#skills" class="hide-s">Skills</a><a href="#about" class="hide-s">About</a><a class="btn" href="cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
+<nav class="nav"><a href="#mission" class="hide-s">Mission</a><a href="#work">Projects</a><a href="#experience" class="hide-s">Experience</a><a href="#skills" class="hide-s">Skills</a><a class="btn" href="cv/Ahmed_Imtiaz_CV.pdf" style="min-height:40px">CV</a></nav>
 </div></header>
 
 <section class="slate"><div class="wrap hero">
 <div>
 <p class="kicker">Mechanical Engineer · MSc Fluid Mechanics &amp; Energy</p>
-<h1>Engineering an energy future where nothing is wasted and no one is left in the dark.</h1>
-<p class="lead">As a mechanical engineer, I turn turbines, heat pumps, electrolysers and pipelines into models I can test long before anything is built. That is how tomorrow's clean energy systems get to be efficient, affordable and reliable from day one. I'm Ahmed: trained at SDU, already working in Danish industry, and every project below runs as a live simulation.</p>
-<div class="ctas"><a class="btn" href="#work">Explore the projects</a><a class="btn line" href="cv/Ahmed_Imtiaz_CV.pdf">Download CV</a></div>
+<h1>Clean, affordable energy for every person on earth, with not a single unit wasted on the way.</h1>
+<p class="lead">That is the future I am building toward. I am a mechanical engineer who designs, models and optimises integrated energy systems, where electricity, heat, hydrogen and green fuels work as one, so the world can run on renewable power without ever running short. I am starting in Danish industry, at the heart of the Power-to-X transition, and I am preparing for energy challenges anywhere in the world.</p>
+<div class="ctas"><a class="btn" href="#mission">Read my mission</a><a class="btn line" href="#game">Play the energy game</a></div>
 </div>
 <div class="me">
 <img src="assets/img/ahmed.jpg" alt="Portrait of Ahmed Imtiaz">
@@ -121,28 +159,107 @@
 </div>
 </div></section>
 
-<section class="sec white"><div class="wrap">
-<div class="sh"><div><p class="kicker">Interactive</p><h2>Sector coupling, live: where does the power go?</h2></div><p>Change the season, the wind and the hour. The hub sends renewable power to local use first, then to heat and hydrogen, and exports only what is left.</p></div>
-<div class="hub" aria-label="Interactive sector coupling simulation">
-<div>
-<svg id="hub" viewBox="0 0 900 450" role="img" aria-label="Energy flows from wind, solar and the grid through a power hub to local demand, heat pumps, an electrolyser, grid export and curtailment">
-<g id="flows"></g><g id="boxes"></g>
-</svg>
+<section id="mission" class="sec"><div class="wrap">
+<div class="mhead">
+<p class="kicker">Mission</p>
+<h2 class="mbig">The cleanest, cheapest energy is the energy we stop wasting.</h2>
+<p class="mlede">I grew up in Bangladesh, a country that built more power plants than it needed and still lived with daily power cuts. I now study and work in Denmark, a country that runs on wind and plans its whole energy system as one. Between those two experiences sits everything I want to do as an engineer.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:18px">
-<div><p class="simtitle" style="margin-bottom:8px">Season</p><div class="seg" id="season"><button aria-pressed="true" data-v="w">Winter</button><button aria-pressed="false" data-v="s">Summer</button></div></div>
-<div><p class="simtitle" style="margin-bottom:8px">Wind</p><div class="seg" id="wind"><button aria-pressed="false" data-v="0.12">Calm</button><button aria-pressed="true" data-v="0.5">Breezy</button><button aria-pressed="false" data-v="0.92">Stormy</button></div></div>
-<label for="hour">Hour of day <output id="ho"></output></label>
-<input id="hour" type="range" min="0" max="23" step="1" value="12">
-<button class="pill" id="play" style="justify-content:center">Play a whole day</button>
+
+<div class="mrow">
+<div class="mlabel"><span>01</span><h3>What I saw in Bangladesh</h3><p>How an energy system fails, even when the machines work.</p></div>
+<div class="mbody">
+<p>Bangladesh built its power sector on natural gas. As its own gas fields declined, it turned to imported LNG, oil and coal, so most of its electricity now depends on fuel bought abroad at world prices. Through the 2010s it added generating capacity much faster than demand grew, on contracts that pay power plants a "capacity charge" whether they run or not.</p>
+<p>When global fuel prices spiked in 2022, the country could not afford to fuel the plants it already owned. Load shedding came back, not because power stations were missing but because they stood idle while still being paid for. In October that year a single fault cascaded through the transmission network and left most of the country in the dark for hours.</p>
+<p>There was a bright side too. Bangladesh also ran one of the largest off-grid solar programmes in the world, bringing light to millions of rural homes that the grid had not reached. It showed me how quickly clean, local energy can spread when the engineering and the financing are designed around people.</p>
+<div class="lessons4">
+<div><b>Capacity is not reliability</b><span>Fuel, flexibility and the network have to be planned together with generation.</span></div>
+<div><b>Imported fuel is imported risk</b><span>A system built on world-market fuel inherits every price shock and supply crisis.</span></div>
+<div><b>Waste always has a payer</b><span>Idle plants, losses and curtailed energy end up on the bills of the people who can least afford them.</span></div>
+<div><b>Local clean energy scales fast</b><span>Solar and storage reached homes years before the grid did.</span></div>
+</div>
+</div>
+</div>
+
+<div class="mrow">
+<div class="mlabel"><span>02</span><h3>What Denmark is teaching me</h3><p>How an energy system succeeds when it is planned as a whole.</p></div>
+<div class="mbody">
+<p>Denmark answered the oil crises of the 1970s by rebuilding its energy system around domestic resources. Today wind and solar cover well over half of its electricity demand, and the system works because every part of it can absorb that variable power.</p>
+<ul class="facts2">
+<li><b>Heat as a battery.</b> Around two thirds of Danish homes are on district heating. Large heat pumps and electric boilers turn surplus wind into heat, and insulated water tanks store it far more cheaply than batteries can store electricity.</li>
+<li><b>Markets that reward flexibility.</b> Power is traded hour by hour on the Nordic day-ahead market and across interconnectors to neighbouring countries. Consumers that can shift their load, from heat pumps to electrolysers, can buy cheap power, avoid expensive hours and even be paid simply to stand by as a reserve for the grid.</li>
+<li><b>Power-to-X at industrial scale.</b> At Kassø, a few kilometres from where I study, the world's first large-scale commercial e-methanol plant turns solar power, water and biogenic CO₂ into green ship fuel. My in-company MSc project is about how a reversible electrolyser could make plants like it more flexible and more valuable.</li>
+</ul>
+</div>
+</div>
+
+<div class="mrow">
+<div class="mlabel"><span>03</span><h3>Sector coupling, in one picture</h3><p>Why linking electricity, heat, gas and fuels is the key to a renewable world.</p></div>
+<div class="mbody">
+<p>Wind and sun are cheap but do not follow demand. Batteries handle hours, not seasons, and many sectors cannot plug into a socket at all. Sector coupling connects the electricity system to every other energy carrier, so surplus power always has somewhere useful to go and every sector can be decarbonised.</p>
+<div class="couple">
+<div><small>Power → Heat</small><b>Heat pumps, e-boilers, thermal storage</b><span>The cheapest flexibility there is. A heat pump delivers three to four units of heat per unit of electricity.</span></div>
+<div><small>Power → Hydrogen</small><b>PEM, alkaline and solid-oxide electrolysers</b><span>A large, flexible load that follows the wind, supplies industry and returns its waste heat to district heating.</span></div>
+<div><small>Hydrogen → Fuels</small><b>E-methanol, e-ammonia, e-kerosene</b><span>Fuels for ships, aircraft and fertiliser, the sectors that batteries cannot reach.</span></div>
+<div><small>Carbon loop</small><b>Biogenic CO₂ from biogas and waste</b><span>Captured carbon becomes a feedstock, closing the loop instead of venting it.</span></div>
+<div><small>Markets</small><b>Spot, intraday and reserve markets</b><span>Prices tell flexible assets when to run, when to stop and when to hold capacity for the grid.</span></div>
+<div><small>Engineering</small><b>Fluid, thermal and mechanical design</b><span>Pumps, compressors, heat exchangers and pipelines are where efficiency is won or lost in practice.</span></div>
+</div>
+</div>
+</div>
+
+<div class="mrow">
+<div class="mlabel"><span>04</span><h3>Where I am going</h3><p>The engineer I am becoming, for energy systems anywhere in the world.</p></div>
+<div class="mbody">
+<p>I want to design, model and optimise integrated energy systems that are efficient, sustainable and economically feasible, and to make them work wherever energy is needed most, from the North Sea to South Asia.</p>
+<ul class="plan">
+<li><b>Design before we build.</b> Size Power-to-X hubs, hybrid plants and heat systems with physics-based models, so capital goes into the right equipment the first time.</li>
+<li><b>Operate with the weather and the market.</b> Run flexible assets so they use cheap renewable power, earn from grid services and waste nothing.</li>
+<li><b>Make clean energy bankable.</b> Clean technology only scales when it pays, so every design has to stand up economically as well as technically.</li>
+<li><b>Take it where it matters most.</b> Fast-growing economies need affordable clean systems that do not depend on imported fuel. That is where the next billion people will get their energy, and where I want my work to count.</li>
+</ul>
+</div>
+</div>
+
+<div class="creed"><p>No energy wasted. No one left in the dark.</p><span>The standard I hold my work to.</span></div>
+</div></section>
+
+<section id="game" class="sec white"><div class="wrap">
+<div class="sh"><div><p class="kicker">Interactive game</p><h2>Run a Power-to-X hub for a day. Can you beat my optimiser?</h2></div><p>You operate a wind and solar park with an electrolyser, heat pumps and a grid connection. Buy and sell power on the spot market, deliver your hydrogen contract and earn money by standing by as a grid reserve. Every hour is a decision.</p></div>
+<div class="hub game">
+<div class="gl">
+<div class="gtop">
+<div class="seg" id="gday"><button aria-pressed="true" data-v="0">Windy winter</button><button aria-pressed="false" data-v="1">Sunny summer</button><button aria-pressed="false" data-v="2">Calm &amp; pricey</button></div>
+<div class="clock"><span id="gclock">00:00</span><small>hour <b id="ghr">1</b> of 24</small></div>
+</div>
+<svg id="hub" viewBox="0 0 900 450" role="img" aria-label="Energy flows this hour between wind, solar, the grid, the power hub, local demand, heat pumps, the electrolyser, grid export and curtailment"><g id="flows"></g><g id="boxes"></g></svg>
+<div class="pricebar"><div class="pbh"><span>Spot price today, €/MWh</span><span id="gpnow"></span></div><svg id="gprice" viewBox="0 0 720 120" preserveAspectRatio="none"></svg><div class="pbx"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+</div>
+<div class="gr">
+<div><p class="simtitle" style="margin-bottom:8px">Electrolyser this hour</p><div class="seg" id="gel"><button aria-pressed="false" data-v="0">Off</button><button aria-pressed="false" data-v="0.5">50%</button><button aria-pressed="true" data-v="1">100%</button></div></div>
+<label class="tog"><input type="checkbox" id="gres"><span><b>Offer 10 MW as grid reserve</b><small id="gresp"></small></span></label>
+<div class="gbtns"><button class="pill" id="grun">Run this hour</button><button class="pill ghost" id="grun6">Run 6 hours</button></div>
 <div class="reads">
-<div class="read"><span>Renewables used on site</span><b id="r1"></b></div>
-<div class="read"><span>Wasted (curtailed)</span><b id="r2"></b></div>
+<div class="read"><span>Cash</span><b id="gcash">€0</b></div>
+<div class="read"><span>Hydrogen</span><b id="gh2" style="font-size:20px">0 / 10 t</b></div>
 </div>
-<p class="note">Illustrative numbers for a small park: 100 MW wind, 60 MW solar, a 40 MW electrolyser, heat pumps and a 30 MW grid cable.</p>
+<div class="h2bar"><i id="gh2bar"></i></div>
+<p class="glog" id="glog" aria-live="polite">The contract: deliver 10 tonnes of hydrogen by midnight. Missing tonnes cost €4,000 each. Grid power costs the spot price plus €15/MWh in fees.</p>
+<details class="rules"><summary>How it works</summary><p>Wind and sun first supply local demand and the heat pumps (heat sells at €40/MWh). The electrolyser then runs at your setting, using about 55 kWh of electricity per kilogram of hydrogen. Any shortfall is imported from the grid, any surplus is exported, both limited to 30 MW. Power beyond that is curtailed and wasted.</p><p>Offering reserve pays a standby fee every hour. If the grid calls on you, the electrolyser drops 10 MW for the hour and you are paid for that energy, but you lose the hydrogen. The electrolyser must be running at 50% or more to offer reserve.</p></details>
+</div>
+<div class="gend" id="gend" hidden>
+<div class="gendc">
+<p class="kicker">End of day</p>
+<h3 id="gendt"></h3>
+<div class="gscore"><div><span>Your profit</span><b id="gyou"></b></div><div><span>My optimiser</span><b id="gopt"></b></div></div>
+<p id="gendm" class="mute"></p>
+<ul id="gendl" class="gendl"></ul>
+<div class="gbtns"><button class="btn dark" id="gagain">Play again</button><button class="btn dline" id="gnext">Try another day</button></div>
+</div>
 </div>
 </div>
 </div></section>
+
 
 <section id="work" class="sec"><div class="wrap">
 <div class="sh"><div><p class="kicker">Projects</p><h2>Selected work, each with a simulation you can run</h2></div><p>From an industry project on reversible electrolysis to hydraulics, heat transfer and machine learning.</p></div>
@@ -207,85 +324,150 @@
 </div>
 </div></section>
 
-<section id="about" class="sec"><div class="wrap">
-<div class="tale">
-<div class="intro"><p class="kicker">My story</p><p class="big">I grew up in the dark, in a country with power to spare.</p>
-<p class="mute">This is why I became an energy engineer, what Bangladesh taught me about how energy systems fail, what Denmark is teaching me about how they succeed, and what I intend to do with both.</p></div>
-<div class="sline">
-<div class="step"><small>Bangladesh · growing up</small><h3>Load shedding set the rhythm of life</h3>
-<p>Power cuts were part of every day. Homework stopped when the lights went out, fans went quiet in the heat, and shops and factories waited for the grid to come back. It felt normal, until I studied mechanical engineering and began to ask why it kept happening.</p></div>
-<div class="step"><small>2022 · the paradox</small><h3>Plenty of power plants, and still no power</h3>
-<p>The year I started my engineering career, Bangladesh had built far more generating capacity than it needed. Yet load shedding came back. Many plants stood idle because the country could not afford to import the gas, oil and coal to run them, while it kept paying for them anyway. That October, a single grid failure left around 130 million people without electricity for hours.</p>
-<p>The machines worked. The system around them did not.</p></div>
-<div class="step"><small>What it taught me</small><h3>Energy fails as a system, not as a machine</h3>
-<div class="lessons">
-<div><b>Capacity is not security</b><span>Plants were built faster than the fuel, grid and demand planning behind them.</span></div>
-<div><b>Imported fuel makes a grid fragile</b><span>When fuel prices jump, the lights go out, however many plants you own.</span></div>
-<div><b>Waste is expensive</b><span>Idle plants, lost energy and poor planning are paid for by the people with the least.</span></div>
-</div></div>
-<div class="step"><small>Denmark · now</small><h3>Learning from a system planned as a whole</h3>
-<p>In Denmark I found the opposite approach. Wind and sun supply most of the electricity, and power, district heating, gas and fuels are planned together so that surplus energy becomes heat, hydrogen or fuel instead of being thrown away.</p>
-<p>At SDU I am learning to model that system, from fluid mechanics and heat transfer to Power-to-X and optimisation. In Danish industry, on the production floor and in an in-company project, I am learning how engineering gets done here: through teamwork, trust and responsibility.</p></div>
-<div class="step dark"><small>Next · the plan</small><h3>Design energy systems that waste nothing and serve everyone</h3>
-<p>I want to spend my career designing, modelling and optimising energy systems that are efficient, sustainable and economically feasible, because clean energy only changes the world when it is reliable and affordable.</p>
-<ul class="plan">
-<li>Turn surplus wind and solar into heat, hydrogen and fuels, so no clean energy is switched off.</li>
-<li>Build models that let engineers and planners test a system before they invest in it, not after it fails.</li>
-<li>Carry what Denmark does well to places like the one I grew up in, so no one has to plan their evening around a power cut.</li>
-</ul></div>
-</div>
-</div>
-<div class="creed"><p>No energy wasted. No one left in the dark.</p><span>The standard I hold my work to.</span></div>
-</div></section>
 
 <footer id="contact" class="slate"><div class="wrap foot">
-<p class="mute" style="font-size:15px">Open to graduate engineering roles in Denmark. Let's talk.</p>
+<p class="mute" style="font-size:15px">Open to engineering roles in Power-to-X, energy systems and beyond, in Denmark and around the world. Let's talk.</p>
 <a class="mail" href="mailto:aimtiaz.dk@gmail.com">aimtiaz.dk@gmail.com ↗</a>
-<div class="row"><span>© 2026 Ahmed Imtiaz · Sønderborg, Denmark</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
+<div class="row"><span>© 2026 Ahmed Imtiaz · Based in Sønderborg, Denmark · Open worldwide</span><span><a href="https://www.linkedin.com/in/ahmed-imtiaz-00927b382/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/aimtiaz-lab">GitHub</a> &nbsp;·&nbsp; <a href="cv/Ahmed_Imtiaz_CV.pdf">CV (PDF)</a></span></div>
 </div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-let season='w', wind=0.5, timer=null;
-const W=200,H=64;
+const DAYS=[
+ {name:'Windy winter',sum:false,hp:12,rmul:1,
+  p:[38,30,22,12,-4,6,40,85,95,70,55,48,45,50,62,85,120,165,150,110,80,62,50,42],
+  w:[.85,.88,.9,.92,.93,.9,.82,.75,.7,.62,.55,.5,.45,.42,.4,.38,.36,.4,.5,.6,.7,.78,.82,.85]},
+ {name:'Sunny summer',sum:true,hp:5,rmul:1,
+  p:[55,48,42,40,42,50,62,70,45,20,5,-8,-15,-10,2,25,60,95,140,170,130,95,75,62],
+  w:[.3,.28,.25,.22,.2,.18,.15,.12,.1,.1,.12,.15,.18,.2,.22,.25,.28,.25,.22,.2,.25,.3,.32,.3]},
+ {name:'Calm & pricey',sum:false,hp:12,rmul:1.6,
+  p:[95,88,82,80,85,100,140,190,210,170,140,125,120,125,140,180,230,260,240,190,150,125,110,100],
+  w:[.12,.1,.08,.08,.07,.06,.06,.07,.08,.1,.12,.14,.15,.15,.14,.12,.1,.1,.1,.12,.15,.18,.2,.22]}
+];
+const C={wind:100,solar:60,el:40,cable:40,fee:15,cop:3,heat:40,kwh:55,target:10000,pc:5,pm:3,pen:4,res:10};
+DAYS.forEach((d,i)=>{
+  let s=7+i*13; const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  d.act=d.p.map(()=>rnd()<0.27);
+  d.rp=d.p.map((_,h)=>Math.round((5+18*Math.exp(-((h-18)**2)/8)+8*Math.exp(-((h-7.5)**2)/3))*d.rmul));
+  d.solar=d.p.map((_,h)=>{const len=d.sum?8:4.5,pk=d.sum?1:0.3;return C.solar*pk*Math.max(0,Math.cos((h-13)/len*Math.PI/2));});
+  d.load=d.p.map((_,h)=>15+4*Math.exp(-((h-8)**2)/6)+6*Math.exp(-((h-18.5)**2)/5));
+});
+function hour(d,h,el,res){
+  const p=d.p[h], wind=C.wind*d.w[h], solar=d.solar[h], ren=wind+solar, load=d.load[h], hp=d.hp;
+  const called=res&&d.act[h];
+  let elP=C.el*el; if(called) elP=Math.max(0,elP-C.res);
+  let net=ren-(load+hp+elP), imp=0, ex=0, cu=0, throttled=false;
+  if(net>=0){ex=Math.min(C.cable,net);cu=net-ex;}
+  else{imp=-net; if(imp>C.cable){const cut=imp-C.cable;elP=Math.max(0,elP-cut);imp=C.cable;throttled=true;}}
+  const kg=elP*1000/C.kwh;
+  const cash={grid:-imp*(p+C.fee)+ex*p, heat:hp*C.cop*C.heat, res:res?C.res*d.rp[h]:0, act:called?C.res*(p+30):0};
+  return {p,wind,solar,ren,load,hp,elP,imp,ex,cu,kg,called,throttled,cash};
+}
+function h2value(kg0,kg){const a=Math.min(kg0+kg,C.target)-Math.min(kg0,C.target);return a*C.pc+(kg-a)*C.pm;}
+function settle(kg){return -Math.max(0,C.target-kg)*C.pen;}
+// optimiser: shadow-price search on the hydrogen contract
+function optimise(d){
+  let best=null;
+  for(let lam=0;lam<=14;lam+=0.25){
+    let tot=0,kg=0;
+    for(let h=0;h<24;h++){
+      let bo=null;
+      for(const el of [0,.5,1]) for(const res of (el>=.5?[false,true]:[false])){
+        const pa=d.act[h]; d.act[h]=false; const r0=hour(d,h,el,res); d.act[h]=true; const r1=hour(d,h,el,res); d.act[h]=pa;
+        const ev=(r)=>r.cash.grid+r.cash.heat+r.cash.res+r.cash.act+r.kg*(C.pm+lam);
+        const v=res?0.73*ev(r0)+0.27*ev(r1):ev(r0);
+        if(!bo||v>bo.v)bo={v,el,res};
+      }
+      const r=hour(d,h,bo.el,bo.res); const c=r.cash;
+      tot+=c.grid+c.heat+c.res+c.act+h2value(kg,r.kg); kg+=r.kg;
+    }
+    tot+=settle(kg);
+    if(!best||tot>best)best=tot;
+  }
+  return best;
+}
+let D=0,H=0,cash=0,kg=0,log=[],stat;
+function reset(){H=0;cash=0;kg=0;stat={cu:0,imp:0,impCost:0,res:0,ex:0,calls:0,thr:0};$('gend').hidden=true;$('glog').textContent='The contract: deliver 10 tonnes of hydrogen by midnight. Missing tonnes cost €4,000 each. Grid power costs the spot price plus €15/MWh in fees.';log=[];draw(preview());}
+const eur=v=>(v<0?'−€':'€')+Math.round(Math.abs(v)).toLocaleString('en-US');
+function choice(){const el=+[...$('gel').children].find(b=>b.getAttribute('aria-pressed')==='true').dataset.v;const res=$('gres').checked&&el>=.5;return{el,res};}
+function preview(){const c=choice();const d=DAYS[D];const pa=d.act[H];d.act[H]=false;const r=hour(d,Math.min(H,23),c.el,c.res);d.act[H]=pa;return r;}
+const W=200,BH=64;
 const B={wind:{x:10,y:40,t:'Wind'},solar:{x:10,y:190,t:'Solar'},grid:{x:10,y:340,t:'Grid import'},hub:{x:350,y:160,t:'Power hub'},
  load:{x:690,y:5,t:'Local demand'},hp:{x:690,y:95,t:'Heat pumps → heat'},el:{x:690,y:185,t:'Electrolyser → H₂'},ex:{x:690,y:275,t:'Grid export'},cu:{x:690,y:365,t:'Curtailed'}};
-function model(h){
-  const windMW=100*wind*(0.9+0.1*Math.sin((h+3)/24*2*Math.PI));
-  const len=season==='s'?8:4.5, peak=season==='s'?1:0.3;
-  const solarMW=60*peak*Math.max(0,Math.cos((h-13)/len*Math.PI/2));
-  const load=22+6*Math.exp(-((h-8)**2)/6)+8*Math.exp(-((h-18.5)**2)/5);
-  const hpMax=season==='w'?12:5, elMax=40, cable=30;
-  const ren=windMW+solarMW, f={};
-  f.load=Math.min(load,ren); let r=ren-f.load;
-  f.hp=Math.min(hpMax,r); r-=f.hp; f.el=Math.min(elMax,r); r-=f.el; f.ex=Math.min(cable,r); r-=f.ex; f.cu=r;
-  f.grid=Math.max(0,load-ren); f.load+=f.grid;
-  return{windMW,solarMW,ren,f};
-}
 function path(x1,y1,x2,y2){const m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
-function draw(){
-  const h=+$('hour').value; $('ho').textContent=String(h).padStart(2,'0')+':00';
-  const m=model(h), f=m.f, wd=v=>Math.max(2,v*0.42);
-  const ins=[['wind',m.windMW,'#F3F5F8'],['solar',m.solarMW,'#E6ECF3'],['grid',f.grid,'#8D99AB']];
-  const outs=[['load',f.load,'#F3F5F8'],['hp',f.hp,'#C9D4E2'],['el',f.el,'#E6ECF3'],['ex',f.ex,'#B7C1CF'],['cu',f.cu,'#8D99AB']];
+function draw(r){
+  const d=DAYS[D], hh=Math.min(H,23);
+  $('gclock').textContent=String(hh).padStart(2,'0')+':00'; $('ghr').textContent=Math.min(H+1,24);
+  const wd=v=>Math.max(2,v*0.42);
+  const ins=[['wind',r.wind,'#F3F5F8'],['solar',r.solar,'#E6ECF3'],['grid',r.imp,'#8D99AB']];
+  const outs=[['load',r.load,'#F3F5F8'],['hp',r.hp,'#C9D4E2'],['el',r.elP,'#E6ECF3'],['ex',r.ex,'#B7C1CF'],['cu',r.cu,'#8D99AB']];
   let g='';
-  ins.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B[k].x+W,B[k].y+H/2,B.hub.x,B.hub.y+H/2+(i-1)*16)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='grid'?'6 8':'14 14'}" opacity=".9"/>`;});
-  outs.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B.hub.x+W,B.hub.y+H/2+(i-2)*10,B[k].x,B[k].y+H/2)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='cu'?'4 8':'14 14'}" opacity=".9"/>`;});
+  ins.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B[k].x+W,B[k].y+BH/2,B.hub.x,B.hub.y+BH/2+(i-1)*16)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='grid'?'6 8':'14 14'}" opacity=".9"/>`;});
+  outs.forEach(([k,v,c],i)=>{if(v>0.3)g+=`<path class="flow" d="${path(B.hub.x+W,B.hub.y+BH/2+(i-2)*10,B[k].x,B[k].y+BH/2)}" stroke="${c}" stroke-width="${wd(v)}" stroke-dasharray="${k==='cu'?'4 8':'14 14'}" opacity=".9"/>`;});
   $('flows').innerHTML=g;
-  const val={wind:m.windMW,solar:m.solarMW,grid:f.grid,load:f.load,hp:f.hp,el:f.el,ex:f.ex,cu:f.cu};
-  $('boxes').innerHTML=Object.entries(B).map(([k,b])=>{const big=k==='hub';const v=big?Math.round(m.ren)+' MW renewable':Math.round(val[k])+' MW';
-    return `<g class="box"><rect x="${b.x}" y="${b.y}" width="${W}" height="${H}" rx="14" ${big?'style="fill:#F3F5F8;stroke:#F3F5F8"':''}/><text x="${b.x+16}" y="${b.y+28}" ${big?'style="fill:#333F50"':''}>${b.t}</text><text class="v" x="${b.x+16}" y="${b.y+49}" ${big?'style="fill:#4A5870"':''}>${v}</text></g>`;}).join('');
-  const used=m.ren>0?(m.ren-f.cu-f.ex)/m.ren*100:0;
-  $('r1').textContent=m.ren>0.5?Math.round(used)+' %':'–'; $('r2').textContent=Math.round(f.cu)+' MW';
+  const val={wind:r.wind,solar:r.solar,grid:r.imp,load:r.load,hp:r.hp,el:r.elP,ex:r.ex,cu:r.cu};
+  $('boxes').innerHTML=Object.entries(B).map(([k,b])=>{const big=k==='hub';const v=big?Math.round(r.ren)+' MW renewable':Math.round(val[k])+' MW';
+    return `<g class="box"><rect x="${b.x}" y="${b.y}" width="${W}" height="${BH}" rx="14" ${big?'style="fill:#F3F5F8;stroke:#F3F5F8"':''}/><text x="${b.x+16}" y="${b.y+28}" ${big?'style="fill:#333F50"':''}>${b.t}</text><text class="v" x="${b.x+16}" y="${b.y+49}" ${big?'style="fill:#4A5870"':''}>${v}</text></g>`;}).join('');
+  // price chart
+  const mx=Math.max(...d.p), mn=Math.min(0,...d.p), sc=v=>110-(v-mn)/(mx-mn)*100, z=sc(0);
+  let s=`<line x1="0" x2="720" y1="${z}" y2="${z}" stroke="#4A5870" stroke-width="1"/>`;
+  d.p.forEach((v,i)=>{const y=sc(v),top=Math.min(y,z),ht=Math.max(2,Math.abs(z-y));
+    const col=i===hh&&H<24?'#FFFFFF':i<H?'#5D6B80':'#8D99AB';
+    s+=`<rect x="${i*30+3}" y="${top}" width="24" height="${ht}" rx="3" fill="${col}"/>`;});
+  $('gprice').innerHTML=s;
+  $('gpnow').textContent=H<24?`now ${d.p[hh]} €/MWh`:'';
+  $('gresp').textContent=H<24?`Standby fee ${eur(C.res*d.rp[hh])} this hour${choice().el<.5?' · needs electrolyser at 50%+':''}`:'';
+  $('gcash').textContent=eur(cash); $('gh2').textContent=(kg/1000).toFixed(1)+' / 10 t';
+  $('gh2bar').style.width=Math.min(100,kg/C.target*100)+'%';
+  $('gcash').style.color=cash<0?'#F2B8B5':'#fff';
 }
-function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);draw();});}
-seg('season',v=>season=v); seg('wind',v=>wind=+v);
-function stop(){clearInterval(timer);timer=null;$('play').textContent='Play a whole day';}
-$('hour').addEventListener('input',()=>{if(timer)stop();draw();});
-$('play').addEventListener('click',()=>{if(timer){stop();return;}$('play').textContent='Pause';timer=setInterval(()=>{const s=$('hour');s.value=(+s.value+1)%24;draw();},matchMedia('(prefers-reduced-motion: reduce)').matches?300:700);});
-draw();
+function step(){
+  if(H>=24)return;
+  const d=DAYS[D], c=choice(), r=hour(d,H,c.el,c.res), cc=r.cash;
+  const hv=h2value(kg,r.kg), tot=cc.grid+cc.heat+cc.res+cc.act+hv;
+  cash+=tot; kg+=r.kg;
+  stat.cu+=r.cu; stat.imp+=r.imp; stat.impCost+=r.imp*(r.p+C.fee); stat.ex+=r.ex; stat.res+=cc.res+cc.act; if(r.called)stat.calls++; if(r.throttled)stat.thr++;
+  let m=`${String(H).padStart(2,'0')}:00 · ${tot>=0?'+':''}${eur(tot)}. `;
+  if(r.called) m+=`The grid called your reserve: the electrolyser dropped 10 MW and you were paid ${eur(cc.act)}. `;
+  if(r.imp>0.5) m+=`Imported ${Math.round(r.imp)} MWh at ${r.p} €/MWh plus fees. `;
+  if(r.ex>0.5) m+=r.p<0?`Exported ${Math.round(r.ex)} MWh at a negative price, which cost you money. `:`Sold ${Math.round(r.ex)} MWh to the grid. `;
+  if(r.cu>0.5) m+=`${Math.round(r.cu)} MWh of clean power wasted. `;
+  if(r.throttled) m+='The grid connection was full, so the electrolyser was throttled. ';
+  $('glog').textContent=m;
+  H++;
+  if(H>=24){draw(r);finish();return;}
+  draw(preview());
+}
+function finish(){
+  const pen=settle(kg); cash+=pen;
+  const opt=optimise(DAYS[D]);
+  
+  const g=(opt-cash)/Math.max(Math.abs(opt),20000);
+  $('gendt').textContent=g<=0?'You beat the optimiser.':g<0.08?'So close to the optimum.':g<0.3?'A solid day of trading.':'Room to improve. Try again?';
+  $('gyou').textContent=eur(cash); $('gopt').textContent=eur(opt);
+  $('gendm').textContent=`Hydrogen delivered: ${(kg/1000).toFixed(1)} of 10 t${pen<0?`, contract penalty ${eur(pen)}`:''}.`;
+  const tips=[];
+  if(stat.cu>5) tips.push(`${Math.round(stat.cu)} MWh of clean power was curtailed. Running the electrolyser in the windiest or sunniest hours turns that waste into hydrogen.`);
+  if(stat.impCost/Math.max(1,stat.imp)>120) tips.push(`Your grid power cost an average of ${Math.round(stat.impCost/stat.imp)} €/MWh. Shifting electrolysis to the cheapest hours cuts that sharply.`);
+  if(stat.res<1) tips.push('You never offered reserve. Standing by for the grid pays every hour, and is often worth more than the hydrogen you might lose.');
+  else tips.push(`Standby and activation payments earned you ${eur(stat.res)} (${stat.calls} call${stat.calls===1?'':'s'} from the grid).`);
+  if(opt<0) tips.push('On a calm, expensive day even the best strategy loses money. This is exactly why storage, flexible demand and long-term power contracts matter.');
+  if(pen<0) tips.push('Missing the hydrogen contract is expensive. Secure the volume early in cheap hours, then trade around it.');
+  $('gendl').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
+  $('gend').hidden=false;
+}
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);});}
+seg('gday',v=>{D=+v;reset();});
+seg('gel',()=>{if(choice().el<.5)$('gres').checked=false;if(H<24)draw(preview());});
+$('gres').addEventListener('change',()=>{if($('gres').checked&&choice().el<.5){$('gres').checked=false;}if(H<24)draw(preview());});
+$('grun').addEventListener('click',step);
+$('grun6').addEventListener('click',()=>{for(let i=0;i<6&&H<24;i++)step();});
+$('gagain').addEventListener('click',reset);
+$('gnext').addEventListener('click',()=>{const n=(D+1)%3;$('gday').children[n].click();});
+reset();
 }
 </script>
+
 </body>
 </html>
